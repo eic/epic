@@ -97,23 +97,25 @@
   </detectors>
 
   <fields>
+    <!-- Far-forward electron beamline quadrupoles: grouped so that lookups outside their combined bounding box skip all members -->
+    <field name="FarForwardElectronMagnets" type="epic_FieldGroup">
 
-    <!-- Q0eF quadrupole field -->
-    <field name="Q0EF_field" type="MultipoleMagnet">
-      <shape type="Tube" rmax="Q0EF_InnerRadius" dz="(Q0EF_StartZ-Q0EF_EndZ)/2."/>
-      <position x="0" y="0" z="(Q0EF_StartZ+Q0EF_EndZ)/2."/>
-      <coefficient/>
-      <coefficient coefficient="-13.0961*tesla/meter"/>
+      <!-- Q0eF quadrupole field -->
+      <field name="Q0EF_field" type="MultipoleMagnet">
+        <shape type="Tube" rmax="Q0EF_InnerRadius" dz="(Q0EF_StartZ-Q0EF_EndZ)/2."/>
+        <position x="0" y="0" z="(Q0EF_StartZ+Q0EF_EndZ)/2."/>
+        <coefficient/>
+        <coefficient coefficient="-13.0961*tesla/meter"/>
+      </field>
+
+      <!-- Q1eF quadrupole field -->
+      <field name="Q1EF_field" type="MultipoleMagnet">
+        <shape type="Tube" rmax="Q1EF_InnerRadius" dz="(Q1EF_StartZ-Q1EF_EndZ)/2."/>
+        <position x="0" y="0" z="(Q1EF_StartZ+Q1EF_EndZ)/2."/>
+        <coefficient/>
+        <coefficient coefficient="6.0639*tesla/meter"/>
+      </field>
     </field>
-
-    <!-- Q1eF quadrupole field -->
-    <field name="Q1EF_field" type="MultipoleMagnet">
-      <shape type="Tube" rmax="Q1EF_InnerRadius" dz="(Q1EF_StartZ-Q1EF_EndZ)/2."/>
-      <position x="0" y="0" z="(Q1EF_StartZ+Q1EF_EndZ)/2."/>
-      <coefficient/>
-      <coefficient coefficient="6.0639*tesla/meter"/>
-    </field>
-
   </fields>
 
 </lccdd>

@@ -18,6 +18,7 @@
 #include <tuple>
 namespace fs = std::filesystem;
 
+#include "BoundedField.h"
 #include "FileLoaderHelper.h"
 
 using namespace dd4hep;
@@ -34,7 +35,7 @@ using namespace dd4hep;
 //          <Z step="" min="" max=""/>
 
 // implementation of the field map
-class FieldMapB : public dd4hep::CartesianField::Object {
+class FieldMapB : public dd4hep::CartesianField::Object, public epic::BoundedField {
 
   enum FieldCoord { BrBz, BxByBz };
 
@@ -56,6 +57,7 @@ public:
   }
 
   virtual void fieldComponents(const double* pos, double* field);
+  bool boundingBox(std::array<double, 3>& lo, std::array<double, 3>& hi) const override;
 
 private:
   FieldCoord fieldCoord;                                   // field coordinate type
@@ -213,6 +215,26 @@ void FieldMapB::LoadMap(const std::string& map_file, float scale) {
       }
     }
   }
+}
+
+// world-frame bounding box of the map (coordinate translation only, no rotation of coordinates)
+bool FieldMapB::boundingBox(std::array<double, 3>& lo, std::array<double, 3>& hi) const {
+  if (fieldCoord == FieldCoord::BrBz) {
+    lo = {-maxs[0], -maxs[0], mins[1]};
+    hi = {+maxs[0], +maxs[0], maxs[1]};
+  } else {
+    lo = {mins[0], mins[1], mins[2]};
+    hi = {maxs[0], maxs[1], maxs[2]};
+  }
+  if (coordTranslate.has_value()) {
+    const auto t = coordTranslate.value() * ROOT::Math::XYZPoint(0, 0, 0);
+    const double d[3] = {t.x(), t.y(), t.z()};
+    for (int i = 0; i < 3; ++i) {
+      lo[i] += d[i];
+      hi[i] += d[i];
+    }
+  }
+  return true;
 }
 
 // get field components
