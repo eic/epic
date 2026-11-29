@@ -73,7 +73,7 @@ bool multipoleBoundingBox(const MultipoleField& mp, std::array<double, 3>& lo,
   double r[3][3], t[3];
   mp.transform.GetComponents(r[0][0], r[0][1], r[0][2], t[0], r[1][0], r[1][1], r[1][2], t[1],
                              r[2][0], r[2][1], r[2][2], t[2]);
-  const auto c = mp.transform * Transform3D::Point(orig[0], orig[1], orig[2]);
+  const auto c       = mp.transform * Transform3D::Point(orig[0], orig[1], orig[2]);
   const double cc[3] = {c.X(), c.Y(), c.Z()};
   for (int i = 0; i < 3; ++i) {
     const double h = std::abs(r[i][0]) * b[0] + std::abs(r[i][1]) * b[1] + std::abs(r[i][2]) * b[2];
@@ -160,9 +160,8 @@ Ref_t create_field_group(Detector& description, xml_h e) {
              x_group.nameStr().c_str());
   } else {
     printout(INFO, "FieldGroup", "%s: %zu members, AABB (%g,%g,%g) - (%g,%g,%g) cm",
-             x_group.nameStr().c_str(), group->members.size(), group->lo[0] / cm,
-             group->lo[1] / cm, group->lo[2] / cm, group->hi[0] / cm, group->hi[1] / cm,
-             group->hi[2] / cm);
+             x_group.nameStr().c_str(), group->members.size(), group->lo[0] / cm, group->lo[1] / cm,
+             group->lo[2] / cm, group->hi[0] / cm, group->hi[1] / cm, group->hi[2] / cm);
   }
   CartesianField obj;
   obj.assign(group, x_group.nameStr(), "FieldGroup");

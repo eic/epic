@@ -227,7 +227,7 @@ bool FieldMapB::boundingBox(std::array<double, 3>& lo, std::array<double, 3>& hi
     hi = {maxs[0], maxs[1], maxs[2]};
   }
   if (coordTranslate.has_value()) {
-    const auto t = coordTranslate.value() * ROOT::Math::XYZPoint(0, 0, 0);
+    const auto t      = coordTranslate.value() * ROOT::Math::XYZPoint(0, 0, 0);
     const double d[3] = {t.x(), t.y(), t.z()};
     for (int i = 0; i < 3; ++i) {
       lo[i] += d[i];
