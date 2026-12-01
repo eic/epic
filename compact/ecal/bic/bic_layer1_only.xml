@@ -41,7 +41,7 @@
     <constant name="EcalBarrel_Calorimeter_offset"
       value="(EcalBarrel_Calorimeter_zmax - EcalBarrel_Calorimeter_zmin)/2.0"/>
 
-    <constant name="EcalBarrel_FrontSupportThickness" value="0.5*cm"/>
+    <constant name="EcalBarrel_FrontSupportThickness" value="0*cm" comment="Front Al plate removed"/>
     <constant name="EcalBarrel_BackSupportThickness"  value="3*cm"/>
     <constant name="EcalBarrel_SiliconThickness"      value="500*um"/>
     <constant name="EcalBarrel_ElectronicsThickness"  value="150*um"/>
@@ -238,7 +238,10 @@
               gap="EcalBarrel_Chip_gap"
               vis="EcalBarrelModuleVis"/>
 
-      <support thickness="EcalBarrel_FrontSupportThickness" material="Aluminum" vis="EcalBarrelSupportVis"/>
+      <comment>
+        The 5 mm aluminum front support plate is no longer part of the design and is not built;
+        EcalBarrel_FrontSupportThickness is 0, so the first imaging layer starts at EcalBarrel_rmin.
+      </comment>
 
       <layer repeat="1" vis="EcalBarrelLayerVis"
              thickness="EcalBarrel_ImagingLayerThickness"
