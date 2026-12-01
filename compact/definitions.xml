@@ -517,7 +517,7 @@ Examples:
     <constant name="BackwardTOFRegion_length"      value="BackwardPIDRegion_length - BackwardRICHRegion_length" />
 
     <comment> Note: PID has space for DIRC, ExtraSpace sits past the PID</comment>
-    <constant name="BarrelPIDRegion_thickness"    value="6.5 * cm" /> <!-- EcalBarrel_rmin = 82 cm, per CAD -->
+    <constant name="BarrelPIDRegion_thickness"    value="6.5 * cm" />
     <constant name="BarrelExtraSpace_thickness"   value="0.0 * cm" />
 
     <documentation>

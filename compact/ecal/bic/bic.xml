@@ -46,7 +46,7 @@
     <constant name="EcalBarrel_LightGuide_NegativePosZ" value="-EcalBarrel_LightGuide_zmin"/>
     <constant name="EcalBarrel_LightGuide_PositivePosZ" value="EcalBarrel_LightGuide_zmax"/>
 
-    <constant name="EcalBarrel_FrontSupportThickness" value="0*cm" comment="Front Al plate removed"/>
+    <constant name="EcalBarrel_FrontSupportThickness" value="0*cm"/>
     <constant name="EcalBarrel_BackSupportThickness"  value="3*cm"/>
     <constant name="EcalBarrel_SiliconThickness"      value="500*um"/>
     <constant name="EcalBarrel_ElectronicsThickness"  value="150*um"/>
@@ -248,11 +248,6 @@
               chips="EcalBarrel_Module_Chips_num"
               gap="EcalBarrel_Chip_gap"
               vis="EcalBarrelModuleVis"/>
-
-      <comment>
-        The 5 mm aluminum front support plate is no longer part of the design and is not built;
-        EcalBarrel_FrontSupportThickness is 0, so the first imaging layer starts at EcalBarrel_rmin.
-      </comment>
 
       <layer repeat="1" vis="EcalBarrelLayerVis"
              thickness="EcalBarrel_ImagingLayerThickness"
