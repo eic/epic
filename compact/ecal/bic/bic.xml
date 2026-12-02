@@ -46,7 +46,6 @@
     <constant name="EcalBarrel_LightGuide_NegativePosZ" value="-EcalBarrel_LightGuide_zmin"/>
     <constant name="EcalBarrel_LightGuide_PositivePosZ" value="EcalBarrel_LightGuide_zmax"/>
 
-    <constant name="EcalBarrel_FrontSupportThickness" value="0.5*cm"/>
     <constant name="EcalBarrel_BackSupportThickness"  value="3*cm"/>
     <constant name="EcalBarrel_SiliconThickness"      value="500*um"/>
     <constant name="EcalBarrel_ElectronicsThickness"  value="150*um"/>
@@ -131,7 +130,7 @@
     <constant name="EcalBarrel_TotalFiberLayers_num"   value="12"/>
     <constant name="EcalBarrel_RadiatorEdgeThickness"  value="0.61*mm"/>
     <constant name="EcalBarrel_SectorRepeat"           value="EcalBarrelSectorsN"/>
-    <constant name="EcalBarrel_AvailThickness"         value="EcalBarrelRegion_thickness - EcalBarrel_BackSupportThickness - EcalBarrel_FrontSupportThickness"/>
+    <constant name="EcalBarrel_AvailThickness"         value="EcalBarrelRegion_thickness - EcalBarrel_BackSupportThickness"/>
 
     <constant name="EcalBarrel_ImagingLayerThickness"  value="1.7*cm"/>
 
@@ -154,7 +153,7 @@
     <constant name="EcalBarrel_ScFiPartThickness"
         value="EcalBarrel_RadiatorThickness*EcalBarrel_FiberBulkLayers_num"/>
     <constant name="EcalBarrelDetector_rmax"
-        value="EcalBarrel_rmin + EcalBarrel_FrontSupportThickness
+        value="EcalBarrel_rmin
          + EcalBarrel_ImagingPartThickness + EcalBarrel_ScFiPartThickness + EcalBarrel_BackSupportThickness"/>
 
   </define>
@@ -206,7 +205,7 @@
       </comment>
       <envelope vis="EcalBarrelImaging_envelope"
         rmin="EcalBarrel_rmin"
-        rmax="EcalBarrel_rmin + EcalBarrel_FrontSupportThickness + EcalBarrel_ImagingLayerThickness"
+        rmax="EcalBarrel_rmin + EcalBarrel_ImagingLayerThickness"
         length="EcalBarrel_Calorimeter_length"
         zstart="EcalBarrel_Calorimeter_zmin"
       />
@@ -249,11 +248,8 @@
               gap="EcalBarrel_Chip_gap"
               vis="EcalBarrelModuleVis"/>
 
-      <support thickness="EcalBarrel_FrontSupportThickness" material="Aluminum" vis="EcalBarrelSupportVis"/>
-
       <layer repeat="1" vis="EcalBarrelLayerVis"
-             thickness="EcalBarrel_ImagingLayerThickness"
-             space_before="EcalBarrel_FrontSupportThickness">
+             thickness="EcalBarrel_ImagingLayerThickness">
         <frame material="CarbonFiber" fill="Air" thickness="EcalBarrel_CarbonFrameThickness" side_thickness="EcalBarrel_CarbonWallThickness" height="EcalBarrel_ImagingLayerThickness" vis="EcalBarrelSliceVis"/>
         <stave repeat="EcalBarrel_Staves_num_layer1"
                width="EcalBarrel_Stave_width"
@@ -396,7 +392,7 @@
       <layer repeat="EcalBarrelImagingLayers_num-1" vis="EcalBarrelLayerVis"
              region="EcalBarrelScFiLayerRegion"
              space_between="EcalBarrel_ImagingLayerThickness + EcalBarrel_SpaceBetween"
-             space_before="EcalBarrel_FrontSupportThickness + EcalBarrel_ImagingLayerThickness + EcalBarrel_SpaceBetween/2.">
+             space_before="EcalBarrel_ImagingLayerThickness + EcalBarrel_SpaceBetween/2.">
         <slice material="SciFiPb_PbGlue_Edge" thickness="EcalBarrel_RadiatorEdgeThickness" vis="EcalBarrelSliceVis"/>
         <slice material="SciFiPb_PbGlue" thickness="EcalBarrel_RadiatorThickness" vis="EcalBarrelFiberLayerVis">
           <fiber material="SciFiPb_Scintillator"
