@@ -116,8 +116,7 @@ jobs:
     - run: |
         source install/bin/thisepic.sh
         sed -i 's%\(<fiber\|<lens\)%<comment>\1%g; s%\(/fiber>\|/lens>\)%\1</comment>%g' \
-          ${DETECTOR_PATH}/compact/ecal/bic/bic.xml \
-          ${DETECTOR_PATH}/compact/far_backward/lumi/spec_ScFi_cal.xml
+          ${DETECTOR_PATH}/compact/ecal/bic/bic.xml
     - uses: actions/upload-artifact@v7
       with:
         name: build-${{ matrix.CC }}-${{ matrix.release }}-fast-eic-shell
