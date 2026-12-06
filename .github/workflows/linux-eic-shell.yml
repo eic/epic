@@ -27,7 +27,7 @@ jobs:
     - run: |
         sudo apt-get update
         sudo apt-get install -y libxml2-utils
-        find compact/ -name "*.xml" -exec xmllint {} \; > /dev/null
+        find compact/ -name "*.xml" -exec xmllint --noout {} +
 
   list-detector-configs:
     runs-on: ubuntu-latest
@@ -135,7 +135,7 @@ jobs:
     - run: |
         sudo apt-get update
         sudo apt-get install -y libxml2-utils
-        find install/share -name "*.xml" -exec xmllint {} \; > /dev/null
+        find install/share -name "*.xml" -exec xmllint --noout {} +
 
   check-geometry-configs:
     needs:
