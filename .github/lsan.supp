@@ -140,3 +140,12 @@ leak:libedm4hep.so
 # are tiny allocations (< 200 bytes total) from ACTS/ROOT global state
 # registered inside the compiled .so; not from libepic.so.
 leak:<unknown module>
+
+# ROOT (libGeom, libROOTNTuple): TGeoTessellated::BuildBVH allocates the
+# bounding-volume hierarchy for tessellated (CAD-imported) shapes and loses
+# the pointer, and ROOT::new_ROOTcLcLRNTuple (dictionary-generated
+# constructor) creates an RNTuple anchor object that is never deleted when
+# podio reads RNTuple input in eicrecon. Same suppressions as EICrecon's
+# .github/lsan.supp.
+leak:TGeoTessellated::BuildBVH
+leak:ROOT::new_ROOTcLcLRNTuple
