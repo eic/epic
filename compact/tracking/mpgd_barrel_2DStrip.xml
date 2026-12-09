@@ -162,8 +162,8 @@
           outer_r="InnerMPGDBarrelLayer_rmax"
           z_length="InnerMPGDBarrelLayer_length"
           z0="InnerMPGDBarrel_zoffset"/>
-        <layer_material surface="inner" binning="binPhi,binZ" bins0="MPGDBarrelStave_count*24" bins1="100" />
-        <layer_material surface="outer" binning="binPhi,binZ" bins0="MPGDBarrelStave_count*24" bins1="100" />
+        <layer_material surface="inner" binning="binPhi,binZ" bins0="MPGDBarrelStave_count*6" bins1="50" />
+        <layer_material surface="outer" binning="binPhi,binZ" bins0="MPGDBarrelStave_count*6" bins1="50" />
         <rphi_layout
             x_offset="MMInternalSection_x" y_offset="MMInternalSection_y"
             phi_tilt="MMModule_tilt" phi0="0.0"
