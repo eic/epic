@@ -1,0 +1,64 @@
+<!-- SPDX-License-Identifier: LGPL-3.0-or-later -->
+<stack>
+  <!-- Nov 20 stratigraphy. Each region starts at the same outer anode face. Thicknesses include full patterned foil depth. -->
+  <active_area>
+    <slice name="AnodeFcMetallization" thickness="10*um" material="Copper" />
+    <slice name="AnodeStructSkinOut" thickness="100*um" material="ECT_G10" />
+    <slice name="Epoxy" thickness="100*um" material="ECT_Epoxy" />
+    <slice name="AnodeStructCore" thickness="3000*um" material="ECT_Nomex" />
+    <slice name="Epoxy" thickness="100*um" material="ECT_Epoxy" />
+    <slice name="AnodeStructSkinIn" thickness="100*um" material="ECT_G10" />
+    <slice name="Epoxy" thickness="100*um" material="ECT_Epoxy" />
+    <slice name="Prepreg" thickness="28*um" material="ECT_G10" />
+    <slice name="ReadoutBotStrip" thickness="5*um" material="ECT_Copper_BottomStrip" />
+    <slice name="ReadoutBulk" thickness="50*um" material="ECT_Polyimide" />
+    <slice name="ReadoutTopStrip" thickness="5*um" material="ECT_Copper_TopStrip" />
+    <slice name="Prepreg" thickness="28*um" material="ECT_G10" />
+    <slice name="Insulation" thickness="12.5*um" material="ECT_Polyimide" />
+    <slice name="Prepreg" thickness="28*um" material="ECT_G10" />
+    <slice name="Dlc" thickness="0.1*um" material="Graphite" />
+    <slice name="RwellBulk" thickness="50*um" material="ECT_Polyimide_WELL" />
+    <slice name="RwellMetallization" thickness="15*um" material="ECT_Copper_Foil" />
+    <slice name="TransferGas" thickness="3000*um" material="Ar90IsoButane" />
+    <slice name="GemMetallizationBot" thickness="5*um" material="ECT_Copper_Foil" />
+    <slice name="GemBulk" thickness="50*um" material="ECT_Polyimide_GEM" />
+    <slice name="GemMetallizationTop" thickness="5*um" material="ECT_Copper_Foil" />
+    <slice name="DriftGas" thickness="6000*um" material="Ar90IsoButane" sensitive="true" />
+    <slice name="CathodeMetallization" thickness="5*um" material="Copper" />
+    <slice name="CathodeStructSkinIn" thickness="100*um" material="ECT_G10" />
+    <slice name="Epoxy" thickness="100*um" material="ECT_Epoxy" />
+    <slice name="CathodeStructCore" thickness="3000*um" material="ECT_Nomex" />
+    <slice name="Epoxy" thickness="100*um" material="ECT_Epoxy" />
+    <slice name="CathodeStructSkinOut" thickness="100*um" material="ECT_G10" />
+    <slice name="CathodeFcMetallization" thickness="10*um" material="Copper" />
+  </active_area>
+  <periphery>
+    <slice name="AnodeFcMetallization" thickness="10*um" material="Copper" />
+    <slice name="AnodeStructSkinOut" thickness="100*um" material="ECT_G10" />
+    <slice name="Epoxy" thickness="100*um" material="ECT_Epoxy" />
+    <slice name="AnodeStructFrame" thickness="3000*um" material="ECT_G10" />
+    <slice name="Epoxy" thickness="100*um" material="ECT_Epoxy" />
+    <slice name="AnodeStructSkinIn" thickness="100*um" material="ECT_G10" />
+    <slice name="Epoxy" thickness="100*um" material="ECT_Epoxy" />
+    <slice name="ReadoutBotService" thickness="27*um" material="Copper" />
+    <slice name="Prepreg" thickness="28*um" material="ECT_G10" />
+    <slice name="ReadoutBulk" thickness="50*um" material="ECT_Polyimide" />
+    <slice name="Prepreg" thickness="28*um" material="ECT_G10" />
+    <slice name="Insulation" thickness="12.5*um" material="ECT_Polyimide" />
+    <slice name="Prepreg" thickness="28*um" material="ECT_G10" />
+    <slice name="RwellBulk" thickness="50*um" material="ECT_Polyimide" />
+    <slice name="Epoxy" thickness="100*um" material="ECT_Epoxy" />
+    <slice name="TransferFrame" thickness="3000*um" material="ECT_G10" />
+    <slice name="Epoxy" thickness="100*um" material="ECT_Epoxy" />
+    <slice name="GemBulk" thickness="50*um" material="ECT_Polyimide" />
+    <slice name="Epoxy" thickness="100*um" material="ECT_Epoxy" />
+    <slice name="DriftFrame" thickness="6000*um" material="ECT_G10" />
+    <slice name="Epoxy" thickness="100*um" material="ECT_Epoxy" />
+    <slice name="CathodeStructSkinIn" thickness="100*um" material="ECT_G10" />
+    <slice name="Epoxy" thickness="100*um" material="ECT_Epoxy" />
+    <slice name="CathodeStructFrame" thickness="3000*um" material="ECT_G10" />
+    <slice name="Epoxy" thickness="100*um" material="ECT_Epoxy" />
+    <slice name="CathodeStructSkinOut" thickness="100*um" material="ECT_G10" />
+    <slice name="CathodeFcMetallization" thickness="10*um" material="Copper" />
+  </periphery>
+</stack>
