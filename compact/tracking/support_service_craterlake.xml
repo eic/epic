@@ -466,7 +466,9 @@
     <comment> General dimensions </comment>
     <constant name="BeampipeSupportPlateSheetP_length"      value="1*mm"/>
     <constant name="BeampipeSupportPlateCoreP_length"       value="3*mm"/>
-    <constant name="BeampipeSupportPlateP_zcenter"          value="1420*mm"/>
+    <!-- Translate the hadron plate and its attached half-ring and clamps together.
+         The 5 mm plate begins at 1435.5 mm; the November ECT ends at 1434.4416 mm. -->
+    <constant name="BeampipeSupportPlateP_zcenter"          value="1438*mm"/>
     <constant name="BeampipeSupportPlateP_xcenter_off"      value="-19.4*mm"/>
     <constant name="BeampipeSupportPlateP_thickness"        value="ServicePassthroughRingP_rmax"/>
     <comment> dimensions of the ring shaped sheet in the middle </comment>

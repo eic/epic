@@ -612,4 +612,43 @@
     <composite n="0.20" ref="N"/>
  </material>
 
+
+  <!-- ECT effective media. Density = base density times (base X0 / design X0) times fill.
+       Density calibration uses the PR TGeo media. Nomex X0 already includes the honeycomb voids. -->
+  <material name="ECT_G10" state="solid"> <!-- X0 = 17.87 cm at full fill; fill = 1 -->
+    <D type="density" value="1.84681242306" unit="g/cm3"/>
+    <fraction n="1" ref="Fr4"/>
+  </material>
+  <material name="ECT_Epoxy" state="solid"> <!-- X0 = 33.5 cm at full fill; fill = 1 -->
+    <D type="density" value="1.22588059701" unit="g/cm3"/>
+    <fraction n="1" ref="Epoxy"/>
+  </material>
+  <material name="ECT_Nomex" state="solid"> <!-- X0 = 1310 cm at full fill; fill = 1 -->
+    <D type="density" value="0.031518129771" unit="g/cm3"/>
+    <fraction n="1" ref="Nomex"/>
+  </material>
+  <material name="ECT_Copper_BottomStrip" state="solid"> <!-- X0 = 1.436 cm at full fill; fill = 0.916666666667 -->
+    <D type="density" value="8.21093110492" unit="g/cm3"/>
+    <fraction n="1" ref="Copper"/>
+  </material>
+  <material name="ECT_Polyimide" state="solid"> <!-- X0 = 28.57 cm at full fill; fill = 1 -->
+    <D type="density" value="1.42023475674" unit="g/cm3"/>
+    <fraction n="1" ref="Kapton"/>
+  </material>
+  <material name="ECT_Copper_TopStrip" state="solid"> <!-- X0 = 1.436 cm at full fill; fill = 0.15 -->
+    <D type="density" value="1.34360690808" unit="g/cm3"/>
+    <fraction n="1" ref="Copper"/>
+  </material>
+  <material name="ECT_Polyimide_WELL" state="solid"> <!-- X0 = 28.57 cm at full fill; fill = 0.943318769868 -->
+    <D type="density" value="1.33973410365" unit="g/cm3"/>
+    <fraction n="1" ref="Kapton"/>
+  </material>
+  <material name="ECT_Copper_Foil" state="solid"> <!-- X0 = 1.436 cm at full fill; fill = 0.773275079471 -->
+    <D type="density" value="6.92651825748" unit="g/cm3"/>
+    <fraction n="1" ref="Copper"/>
+  </material>
+  <material name="ECT_Polyimide_GEM" state="solid"> <!-- X0 = 28.57 cm at full fill; fill = 0.884324020138 -->
+    <D type="density" value="1.25594770962" unit="g/cm3"/>
+    <fraction n="1" ref="Kapton"/>
+  </material>
 </materials>

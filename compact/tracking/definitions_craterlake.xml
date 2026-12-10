@@ -107,15 +107,11 @@
     <constant name="TrackerEndcapNDisk4_rmax"        value="TrackerEndcapPDisk4_rmax" />
 
     <comment> MPGD Endcap Parameters </comment>
-    <comment> Main parameters for MPGD endcap disks, offset here is the distance between disks </comment>
-    <comment> +55.2mm needed to clear support overlap </comment>
-    <constant name="ForwardMPGD_z1"             value="1285*mm"/>
-    <constant name="ForwardMPGD_z2"             value="1387.35*mm + 55.2*mm"/> <comment> disk extends to: ForwardMPGD_z2 + envelope length(47.65mm) = 1442.55mm</comment>
-
-    <constant name="BackwardMPGD_z1"  value="1075*mm"/>
-    <constant name="BackwardMPGD_z2"  value="1177.35*mm"/> <comment> disk extends to: BackwardMPGD_z2 + envelope length(47.65mm) = 1225mm </comment>
-
-
+    <!-- November 24 CAD: absolute drift midplanes of Q2/Q4 and Q6/Q8. -->
+    <constant name="ForwardMPGD_drift1" value="1295.36*mm"/>
+    <constant name="ForwardMPGD_drift2" value="1407.09*mm"/>
+    <constant name="BackwardMPGD_drift1" value="1085.36*mm"/>
+    <constant name="BackwardMPGD_drift2" value="1197.09*mm"/>
   </define>
   <comment> See compact/definitions.xml for reserved detector id
     ACTS detector volume needs to be built inside out in terms of R. </comment>
