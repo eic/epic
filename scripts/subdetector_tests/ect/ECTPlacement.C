@@ -3,7 +3,8 @@
 #include "ECTMaterial.C"
 #include <set>
 
-void ECTPlacement(const char* input, double mmPerGeoUnit = 10., double relativeBudgetTolerance = 0.01) {
+void ECTPlacement(const char* input, double mmPerGeoUnit = 10.,
+                  double relativeBudgetTolerance = 0.01) {
   using namespace ectscan;
   auto* g = TGeoManager::Import(input);
   if (!g || !g->GetTopVolume() || mmPerGeoUnit <= 0 || relativeBudgetTolerance < 0)
@@ -18,7 +19,7 @@ void ECTPlacement(const char* input, double mmPerGeoUnit = 10., double relativeB
       continue;
     if (!seen.insert(name).second)
       throw std::runtime_error("Duplicate disk: " + name);
-    auto d = readNode(placed->GetVolume(), *it.GetCurrentMatrix(), 0, mmPerGeoUnit);
+    auto d       = readNode(placed->GetVolume(), *it.GetCurrentMatrix(), 0, mmPerGeoUnit);
     bool forward = name.find("Forward") == 0, first = name.back() == '1';
     double near = forward ? (first ? 1295.36 : 1407.09) : (first ? 1085.36 : 1197.09);
     if (std::abs(d.hi - d.lo - 34.1535) > 1.e-4 || d.kids.size() != 56)
@@ -30,8 +31,8 @@ void ECTPlacement(const char* input, double mmPerGeoUnit = 10., double relativeB
       throw std::runtime_error("Unexpected wedge/seam copy numbers: " + name);
 
     for (int q = 1; q <= 4; ++q) {
-      int sx = (q == 1 || q == 4 ? -1 : 1) * (forward ? 1 : -1);
-      int sy = q <= 2 ? 1 : -1;
+      int sx       = (q == 1 || q == 4 ? -1 : 1) * (forward ? 1 : -1);
+      int sy       = q <= 2 ? 1 : -1;
       double inner = forward ? (q == 1 || q == 4 ? 90. : 65.) : 50.;
       for (std::string region : {"active area", "inner frame", "outer frame", "seam"}) {
         bool seam = region == "seam", frame = region.find("frame") != std::string::npos;
@@ -45,8 +46,8 @@ void ECTPlacement(const char* input, double mmPerGeoUnit = 10., double relativeB
         std::string where = name + " Q" + std::to_string(q + (first ? 0 : 4)) + " " + region;
         for (const auto& p : pieces) {
           // Cross-check the analytic partition against navigation of the complete input file.
-          auto* deepest = g->FindNode(x / mmPerGeoUnit, y / mmPerGeoUnit,
-                                      (p.a + p.b) / (2 * mmPerGeoUnit));
+          auto* deepest =
+              g->FindNode(x / mmPerGeoUnit, y / mmPerGeoUnit, (p.a + p.b) / (2 * mmPerGeoUnit));
           if (!deepest || p.n->name != deepest->GetVolume()->GetName())
             throw std::runtime_error("ROOT navigator disagrees at " + where + " in " + p.n->name);
           if (p.n->role != Passive && p.n->role != Active)
@@ -73,9 +74,8 @@ void ECTPlacement(const char* input, double mmPerGeoUnit = 10., double relativeB
           if (std::abs(drift[j] - expected[j]) > 1.e-4)
             throw std::runtime_error("Wrong drift midplane: " + where);
         const double target = stacks * (frame ? 9.3176339535 : .8736700400);
-        std::cout << where << "  thickness " << t << " mm; measured " << budget
-                  << " % X0; design " << target << "; delta " << budget - target
-                  << " percentage points\n";
+        std::cout << where << "  thickness " << t << " mm; measured " << budget << " % X0; design "
+                  << target << "; delta " << budget - target << " percentage points\n";
         if (std::abs(budget / target - 1.) > relativeBudgetTolerance)
           throw std::runtime_error("Material budget exceeds relative tolerance: " + where);
         ++comparisons;

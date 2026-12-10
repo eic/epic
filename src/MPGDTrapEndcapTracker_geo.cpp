@@ -111,7 +111,7 @@ static Ref_t create_detector(Detector& det, xml_h e, SensitiveDetector sd) {
   for (xml_coll_t b(xd, _Unicode(boundary_material)); b; ++b)
     DD4hepDetectorHelper::xmlToProtoSurfaceMaterial(xml_comp_t(b), dp, "boundary_material");
 
-  xml_comp_t mod = xd.child(_U(module));
+  xml_comp_t mod        = xd.child(_U(module));
   const auto* stackFile = mod.attr_value(mod.getAttr(_U(ref)));
   xml::DocumentHolder source(xml::DocumentHandler().load(mod, stackFile));
   const Stack aa           = readStack(det, source.root().child(_Unicode(active_area)));
@@ -138,7 +138,7 @@ static Ref_t create_detector(Detector& det, xml_h e, SensitiveDetector sd) {
     const bool anodeNear    = layer.attr<bool>(_Unicode(anode_near_ip));
     if (stagger < height)
       throw std::runtime_error("ECT quadrant seam volumes would overlap");
-    const double driftY     = (anodeNear ? 1 : -1) * (height / 2 - aa.drift);
+    const double driftY = (anodeNear ? 1 : -1) * (height / 2 - aa.drift);
     // In layer coordinates the near quadrant is at -stagger/2 and local
     // module +y points toward the IP. Anchor its gas midpoint to the CAD datum.
     const double center     = layer.attr<double>(_Unicode(drift_near)) + driftY + stagger / 2;
@@ -188,12 +188,12 @@ static Ref_t create_detector(Detector& det, xml_h e, SensitiveDetector sd) {
         auto found = modules.find(key);
         if (found == modules.end()) {
           std::string n = lname + (extension ? "_Seam" : "_Wedge") + std::to_string(modules.size());
-          Module built = makeModule(det, sd, n, aa, frame, inner, inset, activeOuter, outer,
-                                    theta, extension ? seam : 0., anodeNear);
-          found = modules.emplace(key, std::move(built)).first;
+          Module built  = makeModule(det, sd, n, aa, frame, inner, inset, activeOuter, outer, theta,
+                                     extension ? seam : 0., anodeNear);
+          found         = modules.emplace(key, std::move(built)).first;
         }
-        auto& moduleDef = found->second;
-        const double r = (inner + outer) / 2 * (extension ? 1. : std::cos(theta));
+        auto& moduleDef     = found->second;
+        const double r      = (inner + outer) / 2 * (extension ? 1. : std::cos(theta));
         const double cosPhi = std::cos(angle), sinPhi = std::sin(angle);
         const double tangent = side * seam / 2;
         Rotation3D rot(-sinPhi, 0, -cosPhi, cosPhi, 0, -sinPhi, 0, -1, 0);

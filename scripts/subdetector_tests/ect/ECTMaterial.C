@@ -63,7 +63,7 @@ bool steppedDisk(TGeoShape* shape) {
            (allowXY || (std::abs(t[0]) < 1.e-12 && std::abs(t[1]) < 1.e-12));
   };
   auto* disk = dynamic_cast<TGeoTube*>(sub->GetLeftShape());
-  auto* cut = dynamic_cast<TGeoCompositeShape*>(sub->GetRightShape());
+  auto* cut  = dynamic_cast<TGeoCompositeShape*>(sub->GetRightShape());
   if (!disk || !cut || !isTranslation(sub->GetLeftMatrix(), false) ||
       !isTranslation(sub->GetRightMatrix(), false))
     return false;
@@ -73,7 +73,7 @@ bool steppedDisk(TGeoShape* shape) {
   if (both->GetBooleanOperator() != TGeoBoolNode::kGeoIntersection || !bore ||
       half->IsA() != TGeoBBox::Class() || !isTranslation(both->GetLeftMatrix(), false))
     return false;
-  auto* box = static_cast<TGeoBBox*>(half);
+  auto* box   = static_cast<TGeoBBox*>(half);
   auto* shift = both->GetRightMatrix();
   return isTranslation(shift, true) && bore->GetDz() >= disk->GetDz() &&
          box->GetDZ() >= disk->GetDz() + std::abs(shift->GetTranslation()[2] + box->GetOrigin()[2]);
@@ -340,7 +340,8 @@ void ECTMaterial(const char* input, const char* output = "ect_checks", int grid 
     throw std::runtime_error("Cannot write ROOT output");
   TNamed("input_geometry", g->GetName()).Write();
   TNamed("scan", Form("+z normal incidence; grid %d x %d; ray (%g,%g) mm; %g mm per geometry unit",
-                      grid, grid, x_mm, y_mm, mmPerGeoUnit)).Write();
+                      grid, grid, x_mm, y_mm, mmPerGeoUnit))
+      .Write();
   for (const auto& disk : disks)
     analyze(disk.second, *file.mkdir(disk.first.c_str()), folder, grid, x_mm, y_mm, mmPerGeoUnit);
 }
