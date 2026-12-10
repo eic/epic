@@ -12,8 +12,8 @@
       <type_flags type="DetType_TRACKER + DetType_ENDCAP" />
       <!-- Radii are measured at wedge vertices. PR seam extensions keep their module IDs. Services reach 460 mm; their material is unspecified. -->
       <module ref="mpgd_ect_stack.xml" nmodules="48" seam_width="25*mm"
-              inner_14="90*mm" inner_23="65*mm" active_inset="20*mm"
-              active_outer="400*mm" outer="450*mm"/>
+              inner_14="90*mm" inner_23="ForwardMPGD_rmin" active_inset="20*mm"
+              active_outer="400*mm" outer="ForwardMPGD_rmax"/>
       <layer id="1" drift_near="ForwardMPGD_drift1" stagger="17.56*mm" anode_near_ip="true">
         <layer_material surface="inner" binning="binPhi,binR" bins0="48" bins1="50"/>
         <layer_material surface="outer" binning="binPhi,binR" bins0="48" bins1="50"/>

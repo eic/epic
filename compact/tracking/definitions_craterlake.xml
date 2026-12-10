@@ -112,6 +112,11 @@
     <constant name="ForwardMPGD_drift2" value="1407.09*mm"/>
     <constant name="BackwardMPGD_drift1" value="1085.36*mm"/>
     <constant name="BackwardMPGD_drift2" value="1197.09*mm"/>
+    <!-- Radii at wedge vertices; forward Q1/Q4 bore is 90 mm. -->
+    <constant name="ForwardMPGD_rmin" value="65*mm"/>
+    <constant name="ForwardMPGD_rmax" value="450*mm"/>
+    <constant name="BackwardMPGD_rmin" value="50*mm"/>
+    <constant name="BackwardMPGD_rmax" value="450*mm"/>
   </define>
   <comment> See compact/definitions.xml for reserved detector id
     ACTS detector volume needs to be built inside out in terms of R. </comment>

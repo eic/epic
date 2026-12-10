@@ -143,6 +143,9 @@ static Ref_t create_detector(Detector& det, xml_h e, SensitiveDetector sd) {
     // module +y points toward the IP. Anchor its gas midpoint to the CAD datum.
     const double center     = layer.attr<double>(_Unicode(drift_near)) + driftY + stagger / 2;
     const double halfLength = (height + stagger) / 2;
+    // Publish the layer extent in |z| for the detector parameter table.
+    det.add(Constant(lname + "_zmin", std::to_string(center - halfLength)));
+    det.add(Constant(lname + "_zmax", std::to_string(center + halfLength)));
     const double outerR     = std::hypot(outer, seam);
     Solid envelope          = Tube(std::min(ir14, ir23) * std::cos(theta), outerR, halfLength);
     if (ir14 != ir23) {
