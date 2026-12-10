@@ -146,8 +146,8 @@ static Ref_t create_detector(Detector& det, xml_h e, SensitiveDetector sd) {
     // Publish the layer extent in |z| for the detector parameter table.
     det.add(Constant(lname + "_zmin", std::to_string(center - halfLength)));
     det.add(Constant(lname + "_zmax", std::to_string(center + halfLength)));
-    const double outerR     = std::hypot(outer, seam);
-    Solid envelope          = Tube(std::min(ir14, ir23) * std::cos(theta), outerR, halfLength);
+    const double outerR = std::hypot(outer, seam);
+    Solid envelope      = Tube(std::min(ir14, ir23) * std::cos(theta), outerR, halfLength);
     if (ir14 != ir23) {
       // Remove unused air on the large-bore half. The width across the y-axis
       // reserved for the adjoining small-bore quadrant is its seam extension.
