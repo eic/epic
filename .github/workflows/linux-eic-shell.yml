@@ -256,55 +256,16 @@ jobs:
           mkdir -p doc
           export DETECTOR_CACHE=/opt/detector/epic-main/share/epic
           npdet_info dump ${DETECTOR_PATH}/${{matrix.detector_config}}.xml | tee doc/${{matrix.detector_config}}_constants.out
+          npdet_info dump ${DETECTOR_PATH}/${{matrix.detector_config}}.xml | grep -v '^\s' | grep '=' | cut -d= -f1-2 | tee doc/${{matrix.detector_config}}_constants.toml
     - uses: actions/upload-artifact@v7
       with:
         name: ${{matrix.detector_config}}_constants.out
         path: doc/${{matrix.detector_config}}_constants.out
         if-no-files-found: error
-
-  dump-parameter-table:
-    # Documentation only; skipped in the merge queue
-    if: github.event_name != 'merge_group'
-    runs-on: ubuntu-latest
-    needs: build
-    strategy:
-      matrix:
-        detector_config: [epic_craterlake]
-    steps:
-    - uses: actions/checkout@v7
-    - uses: actions/download-artifact@v8
-      with:
-        name: build-gcc-nightly-full-eic-shell
-        path: install/
-    - uses: cvmfs-contrib/github-action-cvmfs@v5
-    - uses: eic/run-cvmfs-osg-eic-shell@main
-      with:
-        platform-release: "eic_xl:nightly"
-        setup: install/bin/thisepic.sh
-        run: |
-          mkdir -p doc
-          export DETECTOR_CACHE=/opt/detector/epic-main/share/epic
-          npdet_info dump ${DETECTOR_PATH}/${{matrix.detector_config}}.xml | grep -v '^\s' | grep '=' | cut -d= -f1-2 | tee doc/${{matrix.detector_config}}_constants.toml
-          cp doc/${{matrix.detector_config}}_constants.toml doc/constants.toml
-          python bin/make_detector_parameter_table | tee doc/${{matrix.detector_config}}.csv
-          sqlite3 -cmd \
-            ".import --csv doc/${{matrix.detector_config}}.csv detector_parameter_table" \
-            ".headers on" \
-            ".mode html" \
-            ".output doc/${{matrix.detector_config}}.html" \
-            "select * from detector_parameter_table;"
-          sed -i '1s/^/<html><body><table border="1" style="border-collapse:collapse">\n/;$a</table></body></html>' doc/${{matrix.detector_config}}.html
     - uses: actions/upload-artifact@v7
       with:
         name: ${{matrix.detector_config}}_constants.toml
         path: doc/${{matrix.detector_config}}_constants.toml
-        if-no-files-found: error
-    - uses: actions/upload-artifact@v7
-      with:
-        name: ${{matrix.detector_config}}_DetectorParameterTable
-        path: |
-          doc/${{matrix.detector_config}}.csv
-          doc/${{matrix.detector_config}}.html
         if-no-files-found: error
 
   merge-constants:
@@ -313,25 +274,11 @@ jobs:
     runs-on: ubuntu-latest
     needs:
     - dump-constants
-    - dump-parameter-table
     steps:
     - uses: actions/upload-artifact/merge@v7
       with:
         name: constants
         pattern: '*_constants.*'
-        delete-merged: true
-
-  merge-parameter-table:
-    # Documentation only; skipped in the merge queue
-    if: github.event_name != 'merge_group'
-    runs-on: ubuntu-latest
-    needs:
-    - dump-parameter-table
-    steps:
-    - uses: actions/upload-artifact/merge@v7
-      with:
-        name: DetectorParameterTable
-        pattern: '*_DetectorParameterTable'
         delete-merged: true
 
   check-overlap-tgeo:
@@ -1045,7 +992,6 @@ jobs:
     - convert-to-tgeo
     - convert-to-dot
     - merge-constants
-    - merge-parameter-table
     - merge-dawn-view
     - get-docs-from-open-prs
     - get-docs-from-main
