@@ -81,15 +81,22 @@ export ACTS_SEQUENCER_DISABLE_FPEMON=1
 # Default arguments
 nevents=1000
 nparticles=5000
+# Geantino eta range: the central mapped surfaces extend to |eta| ~ 3.9 and
+# the B0 tracker starts at eta ~ 3.6; geantinos beyond eta ~ 6.5 only hit a
+# small spot on the B0 disks around the z axis. Margin is added on both sides.
+etamin=-5
+etamax=7
 verbose=0
 prefix=""
 suffix=""
 
 function print_the_help {
-  echo "USAGE:    [--nevents <int>] [--nparticles <int>] [--prefix <str>] [--suffix <str>]"
+  echo "USAGE:    [--nevents <int>] [--nparticles <int>] [--etamin <float>] [--etamax <float>] [--prefix <str>] [--suffix <str>]"
   echo "OPTIONAL ARGUMENTS:"
   echo "          --nevents       Number of events (default: $nevents)"
   echo "          --nparticles    Number of particles per event (default: $nparticles)"
+  echo "          --etamin        Minimum geantino eta (default: $etamin)"
+  echo "          --etamax        Maximum geantino eta (default: $etamax)"
   echo "          --prefix        Prefix for generated filenames (default: empty)"
   echo "          --suffix        Suffix for generated filenames (default: empty)"
   echo "          -v,--verbose    Enable verbose output"
@@ -113,6 +120,16 @@ do
       ;;
     --nparticles)
       nparticles=$2
+      shift # past value
+      shift
+      ;;
+    --etamin)
+      etamin=$2
+      shift # past value
+      shift
+      ;;
+    --etamax)
+      etamax=$2
       shift # past value
       shift
       ;;
@@ -150,7 +167,7 @@ propFile="${prefix}propagation_material${suffix}"
 echo "::group::----GEANTINO SCAN------"
 # output geant4_material_tracks.root
 # The result of the geantino scan will be a root file containing material tracks. Those contain the direction and production vertex of the geantino, the total material accumulated and all the interaction points in the detector.
-python material_recording_epic.py -i ${DETECTOR_PATH}/${DETECTOR_CONFIG}.xml -n ${nevents} -t ${nparticles} -o ${recordingFile}
+python material_recording_epic.py -i ${DETECTOR_PATH}/${DETECTOR_CONFIG}.xml -n ${nevents} -t ${nparticles} --eta_min=${etamin} --eta_max=${etamax} -o ${recordingFile}
 echo "::endgroup::"
 
 echo "::group::-----MAPPING Configuration-----"
