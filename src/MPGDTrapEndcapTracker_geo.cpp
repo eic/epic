@@ -166,15 +166,14 @@ static Ref_t create_detector(Detector& det, xml_h e, SensitiveDetector sd) {
     DetElement de(detector, lname + (reflect ? "_N" : "_P"), disk);
     de.setPlacement(lp);
     auto& pars = DD4hepDetectorHelper::ensureExtension<VariantParameters>(de);
-    if (ir14 != ir23) {
-      // ACTS builds this disc from the measurement surfaces. Supply the extent
-      // outside those surfaces explicitly for the non-tubular physical solid.
-      pars.set<double>("envelope_r_min", inset * std::cos(theta) / mm);
-      pars.set<double>("envelope_r_max", (outerR - std::hypot(activeOuter, seam)) / mm);
-      const double ipSide = anodeNear ? aa.drift : height - aa.drift;
-      pars.set<double>("envelope_z_min", (reflect ? height - ipSide : ipSide) / mm);
-      pars.set<double>("envelope_z_max", (reflect ? ipSide : height - ipSide) / mm);
-    }
+    // ACTS builds this disc from the measurement surfaces. Supply the extent
+    // outside those surfaces explicitly: the stepped bore is not a tube, and
+    // the envelope ACTS derives from a plain tube is applied twice.
+    pars.set<double>("envelope_r_min", inset * std::cos(theta) / mm);
+    pars.set<double>("envelope_r_max", (outerR - std::hypot(activeOuter, seam)) / mm);
+    const double ipSide = anodeNear ? aa.drift : height - aa.drift;
+    pars.set<double>("envelope_z_min", (reflect ? height - ipSide : ipSide) / mm);
+    pars.set<double>("envelope_z_max", (reflect ? ipSide : height - ipSide) / mm);
     for (xml_coll_t lm(layer, _Unicode(layer_material)); lm; ++lm)
       DD4hepDetectorHelper::xmlToProtoSurfaceMaterial(xml_comp_t(lm), pars, "layer_material");
 
