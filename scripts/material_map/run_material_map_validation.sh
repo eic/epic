@@ -81,11 +81,12 @@ export ACTS_SEQUENCER_DISABLE_FPEMON=1
 # Default arguments
 nevents=1000
 nparticles=5000
-# Geantino eta range: the central mapped surfaces extend to |eta| ~ 3.9 and
-# the B0 tracker starts at eta ~ 3.6; geantinos beyond eta ~ 6.5 only hit a
-# small spot on the B0 disks around the z axis. Margin is added on both sides.
+# Geantino eta range: the central mapped surfaces extend to |eta| ~ 3.9. In
+# the forward direction, geantinos up to eta ~ 7.4 deposit material that is
+# mapped onto the B0 tracker, and beyond that they see no material at all.
+# Margin is added on both sides.
 etamin=-5
-etamax=7
+etamax=8
 verbose=0
 prefix=""
 suffix=""
