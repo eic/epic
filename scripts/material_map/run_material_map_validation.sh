@@ -166,6 +166,8 @@ echo "::group::----GEANTINO SCAN------"
 # skips the events of the preceding ones, so together they produce exactly the events of a
 # single process. Each process runs in its own directory, because concurrent geometry loading
 # in the same directory races on the calibrations/ symlinks.
+# TODO: with ACTS >= v48.5, consider the multi-threaded ddsim material recording
+# (acts-project/acts#6304) and the multi-threaded MaterialMapper (acts-project/acts#6331).
 recordingFiles="${recordingFile%.root}_*.root"
 rm -f ${recordingFiles}
 pids=()
