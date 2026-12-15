@@ -463,7 +463,7 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
 
     if (!coronasElem.hasAttr(_Unicode(tile_size))) {
       printout(ERROR, "DRICH_geo", "DRICH square segmentation requires the 'tile_size' attribute.");
-      return det;
+      throw std::runtime_error("dRICH square segmentation requires 'tile_size'");
     }
 
     const double tileSize     = coronasElem.attr<double>(_Unicode(tile_size));
@@ -472,7 +472,8 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
     if (!(tileSize > 0.0) || !(ribThickness > 0.0)) {
       printout(ERROR, "DRICH_geo",
                "Square segmentation requires positive tile_size and rib thickness.");
-      return det;
+      throw std::runtime_error(
+          "dRICH square segmentation has non-positive tile_size or rib thickness");
     }
 
     const double tilePitch = tileSize + ribThickness;
@@ -485,14 +486,14 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
 
     if (nTiles < 1) {
       printout(ERROR, "DRICH_geo", "Invalid number of tiles calculated for square segmentation.");
-      return det;
+      throw std::runtime_error("dRICH square segmentation has invalid number of tiles");
     }
 
     printout(DEBUG, "DRICH_geo",
              "Square aerogel tiling: tile size = %.2f mm, "
              "rib thickness = %.2f mm, pitch = %.2f mm, "
              "tiles across diameter = %d",
-             tileSize, ribThickness, tilePitch, nTiles);
+             tileSize / dd4hep::mm, ribThickness / dd4hep::mm, tilePitch / dd4hep::mm, nTiles);
 
     if (nTiles == 1) {
 
@@ -650,7 +651,8 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
   } // Square Tiling with Fixed Tile Size
 
   else if (segmentationType != "unique") {
-    printout(ERROR, "DRICH_geo", "Wrong DRICH Aerogel Segmentation");
+    printout(ERROR, "DRICH_geo", "Wrong DRICH Aerogel Segmentation '%s'", segmentationType.c_str());
+    throw std::runtime_error("unknown dRICH aerogel segmentation");
   }
 
   Cone airgapSolid(airgapThickness / 2.0,
