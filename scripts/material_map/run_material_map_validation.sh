@@ -51,14 +51,8 @@ diff -aru a/Examples/Scripts/MaterialMapping/Mat_map.C b/Examples/Scripts/Materi
      eta_1p->Draw("Same");
 EOF
     fi
-    if [ "${file}" = "Examples/Scripts/MaterialMapping/Mat_map.C" ] || [ "${file}" = "Examples/Scripts/MaterialMapping/materialPlotHelper.cpp" ] ; then
-      # the macros rely on headers that are only implicitly available in the
-      # interpreter, add them so that the macros can be compiled with ACLiC
-      sed -i '1i #include <fstream>\n#include <iostream>\n#include <TCanvas.h>\n#include <TChain.h>\n#include <TFile.h>\n#include <TGraph.h>\n#include <TH1F.h>\n#include <TH2F.h>\n#include <TLegend.h>\n#include <TLine.h>\n#include <TPad.h>\n#include <TProfile.h>\n#include <TROOT.h>\n#include <TStyle.h>\n#include <TSystem.h>\n#include <TText.h>\n#include <TTree.h>\nusing namespace std;' ${file}
-    fi
   fi
 done
-# Patch function is possibly unused but retained for future use
 function patch_acts() {
   local url="$1"
   local file="$(basename "$1")"
@@ -67,6 +61,8 @@ function patch_acts() {
     patch -p1 --forward --input="$file" || git apply --whitespace=nowarn "$file"
   fi
 }
+# make the ROOT macros compilable with ACLiC (acts-project/acts#6692)
+patch_acts https://github.com/acts-project/acts/commit/e068eeb6980b42bb2f8ee5e57302bf4e8799bd37.diff
 export PYTHONPATH=$PWD/Examples/Scripts/Python:$PYTHONPATH
 
 # FIXME
