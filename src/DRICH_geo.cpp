@@ -456,7 +456,7 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
     // calculated automatically from the aerogel outer diameter.
     //
     // Each tile is represented by a DD4hep Assembly containing its
-    // associated X- and Y-direction carbon-fibre ribs and Each 
+    // associated X- and Y-direction carbon-fibre ribs and Each
     // individual rib is intersected with aerogelSolid to account
     // for the circular outer boundary and conical central bore.
     // ----------------------------------------------------------------------
@@ -470,7 +470,8 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
     const double ribThickness = coronasThickness;
 
     if (!(tileSize > 0.0) || !(ribThickness > 0.0)) {
-      printout(ERROR, "DRICH_geo", "Square segmentation requires positive tile_size and rib thickness.");
+      printout(ERROR, "DRICH_geo",
+               "Square segmentation requires positive tile_size and rib thickness.");
       return det;
     }
 
@@ -495,7 +496,8 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
 
     if (nTiles == 1) {
 
-      printout(DEBUG, "DRICH_geo", "Only one aerogel tile is required; no internal square ribs created.");
+      printout(DEBUG, "DRICH_geo",
+               "Only one aerogel tile is required; no internal square ribs created.");
 
     } else {
 
@@ -521,23 +523,23 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
       const double aerogelRminAtZplus =
           radiatorRmin + boreDelta * structureThickness / vesselLength;
 
-      const double minimumBoreRadius = (radiatorRmin < aerogelRminAtZplus) ? radiatorRmin : aerogelRminAtZplus;
+      const double minimumBoreRadius =
+          (radiatorRmin < aerogelRminAtZplus) ? radiatorRmin : aerogelRminAtZplus;
 
       auto intersectsAerogel = [&](double centerX, double centerY, double halfX, double halfY) {
+        const double absX = std::abs(centerX);
+        const double absY = std::abs(centerY);
 
-            const double absX = std::abs(centerX);
-            const double absY = std::abs(centerY);
+        // Minimum radial distance between the rectangular rib and the axis.
+        const double dx = (absX > halfX) ? absX - halfX : 0.0;
+        const double dy = (absY > halfY) ? absY - halfY : 0.0;
 
-            // Minimum radial distance between the rectangular rib and the axis.
-            const double dx = (absX > halfX) ? absX - halfX : 0.0;
-            const double dy = (absY > halfY) ? absY - halfY : 0.0;
+        const double minimumRadius = std::hypot(dx, dy);
 
-            const double minimumRadius = std::hypot(dx, dy);
+        // Maximum radial distance: the farthest corner of the rectangle.
+        const double maximumRadius = std::hypot(absX + halfX, absY + halfY);
 
-            // Maximum radial distance: the farthest corner of the rectangle.
-            const double maximumRadius = std::hypot(absX + halfX, absY + halfY);
-
-            return (minimumRadius < radiatorRmax && maximumRadius > minimumBoreRadius);
+        return (minimumRadius < radiatorRmax && maximumRadius > minimumBoreRadius);
       };
 
       // --------------------------------------------------------------------
@@ -571,10 +573,11 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
           const double tileCenterX = cellXmin + 0.5 * cellWidth;
 
           // One assembly groups all carbon-fibre supports belonging to this particular tile.
-          Assembly tileAssembly(detName + "_aerogel_tile_" + std::to_string(i) + "_" + std::to_string(j));
+          Assembly tileAssembly(detName + "_aerogel_tile_" + std::to_string(i) + "_" +
+                                std::to_string(j));
           bool hasPlacedRib = false;
 
-          if (hasRightRib) {          // X-DIRECTION RIB (vertical rib)
+          if (hasRightRib) { // X-DIRECTION RIB (vertical rib)
 
             const double ribLocalX  = 0.5 * tileSize;
             const double ribGlobalX = tileCenterX + ribLocalX;
@@ -593,9 +596,9 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
 
               IntersectionSolid clippedRibX(squareRibX, aerogelSolid, clipTransformX);
 
-              Volume squareRibXVol(
-                  detName + "_aerogel_square_ribX_" + std::to_string(i) + "_" + std::to_string(j),
-                  clippedRibX, coronasMat);
+              Volume squareRibXVol(detName + "_aerogel_square_ribX_" + std::to_string(i) + "_" +
+                                       std::to_string(j),
+                                   clippedRibX, coronasMat);
 
               squareRibXVol.setVisAttributes(coronasVis);
 
@@ -605,7 +608,7 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
             }
           }
 
-          if (hasTopRib) {          // Y-DIRECTION RIB (horizontal rib)
+          if (hasTopRib) { // Y-DIRECTION RIB (horizontal rib)
 
             // If a right-hand rib exists, shorten the horizontal rib
             // so that it terminates exactly at the vertical rib.
@@ -620,14 +623,14 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
 
             // Skip the rib if it does not intersect the aerogel.
             if (intersectsAerogel(ribGlobalX, ribGlobalY, ribHalfX, ribHalfY)) {
-              
+
               Box squareRibY(ribHalfX, ribHalfY, structureThickness / 2.0);
               // Express aerogelSolid in the local coordinate system of this individual rib.
               Transform3D clipTransformY(Translation3D(-ribGlobalX, -ribGlobalY, 0.0));
               IntersectionSolid clippedRibY(squareRibY, aerogelSolid, clipTransformY);
-              Volume squareRibYVol(
-                  detName + "_aerogel_square_ribY_" + std::to_string(i) + "_" + std::to_string(j),
-                  clippedRibY, coronasMat);
+              Volume squareRibYVol(detName + "_aerogel_square_ribY_" + std::to_string(i) + "_" +
+                                       std::to_string(j),
+                                   clippedRibY, coronasMat);
               squareRibYVol.setVisAttributes(coronasVis);
 
               // Place the horizontal rib inside its tile assembly.
@@ -637,7 +640,8 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
           }
           // Place the completed tile assembly inside the aerogel.
           // Empty assemblies are not placed.
-          if (hasPlacedRib)aerogelVol.placeVolume(tileAssembly, Position(tileCenterX, tileCenterY, 0.0));
+          if (hasPlacedRib)
+            aerogelVol.placeVolume(tileAssembly, Position(tileCenterX, tileCenterY, 0.0));
           cellXmin += cellWidth;
         }
         cellYmin += cellHeight;
