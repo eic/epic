@@ -201,17 +201,18 @@
 
       <comment>
         The layer material for ACTS purposes is at the top level, since the entire BIC detector
-        is treated as a single layer. The binning should likely be an integer multiple of the
-        number of sectors, and of the number of chips along a stave.
+        is treated as a single layer. The binning should be an integer multiple of the number of
+        sectors, and of the number of modules along z. It is kept coarse (one phi bin per sector,
+        two z bins per module) so that the material map gets enough geantinos per bin.
       </comment>
       <layer_material surface="inner"
                       binning="binPhi,binZ"
-                      bins0="EcalBarrel_Staves_num_layer1 * EcalBarrel_SectorRepeat"
-                      bins1="2 * EcalBarrel_Trays_num * EcalBarrel_Stave_Chips_num"/>
+                      bins0="EcalBarrel_SectorRepeat"
+                      bins1="2 * EcalBarrel_Trays_num * EcalBarrel_Stave_Modules_num"/>
       <layer_material surface="outer"
                       binning="binPhi,binZ"
-                      bins0="EcalBarrel_Staves_num_layer1 * EcalBarrel_SectorRepeat"
-                      bins1="2 * EcalBarrel_Trays_num * EcalBarrel_Stave_Chips_num"/>
+                      bins0="EcalBarrel_SectorRepeat"
+                      bins1="2 * EcalBarrel_Trays_num * EcalBarrel_Stave_Modules_num"/>
 
       <sectors vis="EcalBarrelSectorVis"/>
 

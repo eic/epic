@@ -351,8 +351,8 @@
       <comment> Layers composed of many arrayed modules </comment>
       <layer module="Module1" id="1" vis="TrackerLayerVis">
         <barrel_envelope inner_r="SiBarrelLayer1_rmin" outer_r="SiBarrelLayer1_rmax" z_length="SiBarrelLayer1_length" />
-        <layer_material surface="inner" binning="binPhi,binZ" bins0="SiBarrelStave1_count" bins1="100" />
-        <layer_material surface="outer" binning="binPhi,binZ" bins0="SiBarrelStave1_count" bins1="100" />
+        <layer_material surface="inner" binning="binPhi,binZ" bins0="SiBarrelStave1_count" bins1="25" />
+        <layer_material surface="outer" binning="binPhi,binZ" bins0="SiBarrelStave1_count" bins1="25" />
         <comment>
           phi0 : Starting phi of first module.
           phi_tilt : Phi tilt of a module.
@@ -865,8 +865,8 @@
           inner_r="SiBarrelLayer2_rmin"
           outer_r="SiBarrelLayer2_rmax"
           z_length="SiBarrelLayer2_length" />
-        <layer_material surface="inner" binning="binPhi,binZ" bins0="SiBarrelStave2_count*3" bins1="100" />
-        <layer_material surface="outer" binning="binPhi,binZ" bins0="SiBarrelStave2_count*3" bins1="100" />
+        <layer_material surface="inner" binning="binPhi,binZ" bins0="SiBarrelStave2_count" bins1="25" />
+        <layer_material surface="outer" binning="binPhi,binZ" bins0="SiBarrelStave2_count" bins1="25" />
         <comment>
           phi0 : Starting phi of first module.
           phi_tilt : Phi tilt of a module.
