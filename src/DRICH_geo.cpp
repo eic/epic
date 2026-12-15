@@ -455,10 +455,10 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
     // The grid is centred on the aerogel axis. Its number of tiles is
     // calculated automatically from the aerogel outer diameter.
     //
-    // Each tile is represented by a DD4hep Assembly containing its
-    // associated X- and Y-direction carbon-fibre ribs and Each
-    // individual rib is intersected with aerogelSolid to account
-    // for the circular outer boundary and conical central bore.
+    // Each X- and Y-direction carbon-fibre rib is a separate volume placed
+    // directly in the aerogel. Each individual rib is intersected with
+    // aerogelSolid to account for the circular outer boundary and conical
+    // central bore.
     // ----------------------------------------------------------------------
 
     if (!coronasElem.hasAttr(_Unicode(tile_size))) {
@@ -544,9 +544,9 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
       };
 
       // --------------------------------------------------------------------
-      // Construct the individual tile assemblies.
+      // Construct the individual ribs, tile by tile.
       //
-      // Each tile assembly owns:
+      // Each tile owns:
       //   - Its right-hand (X) rib, if an adjacent tile exists.
       //   - Its upper (Y) rib, if an adjacent tile exists.
       //
@@ -573,12 +573,6 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
           const double cellWidth   = tileSize + (hasRightRib ? ribThickness : 0.0);
           const double tileCenterX = cellXmin + 0.5 * cellWidth;
 
-          // One assembly groups all carbon-fibre supports belonging to this particular tile.
-          Assembly tileAssembly(detName + "_aerogel_tile_" + std::to_string(i) + "_" +
-                                std::to_string(j));
-          tileAssembly.setVisAttributes(desc.visAttributes("InvisibleWithDaughters"));
-          bool hasPlacedRib = false;
-
           if (hasRightRib) { // X-DIRECTION RIB (vertical rib)
 
             const double ribLocalX  = 0.5 * tileSize;
@@ -604,9 +598,8 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
 
               squareRibXVol.setVisAttributes(coronasVis);
 
-              // Place the vertical rib inside its tile assembly.
-              tileAssembly.placeVolume(squareRibXVol, Position(ribLocalX, 0.0, 0.0));
-              hasPlacedRib = true;
+              // Place the vertical rib inside the aerogel.
+              aerogelVol.placeVolume(squareRibXVol, Position(ribGlobalX, ribGlobalY, 0.0));
             }
           }
 
@@ -635,15 +628,10 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
                                    clippedRibY, coronasMat);
               squareRibYVol.setVisAttributes(coronasVis);
 
-              // Place the horizontal rib inside its tile assembly.
-              tileAssembly.placeVolume(squareRibYVol, Position(ribLocalX, ribLocalY, 0.0));
-              hasPlacedRib = true;
+              // Place the horizontal rib inside the aerogel.
+              aerogelVol.placeVolume(squareRibYVol, Position(ribGlobalX, ribGlobalY, 0.0));
             }
           }
-          // Place the completed tile assembly inside the aerogel.
-          // Empty assemblies are not placed.
-          if (hasPlacedRib)
-            aerogelVol.placeVolume(tileAssembly, Position(tileCenterX, tileCenterY, 0.0));
           cellXmin += cellWidth;
         }
         cellYmin += cellHeight;
