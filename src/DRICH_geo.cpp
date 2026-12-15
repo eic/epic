@@ -455,11 +455,13 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
     // The grid is centred on the aerogel axis. Its number of tiles is
     // calculated automatically from the aerogel outer diameter.
     //
-    // The complete rib structure is intersected with aerogelSolid to
-    // account for the circular outer boundary and conical central bore.
+    // Each tile is represented by a DD4hep Assembly containing its
+    // associated X- and Y-direction carbon-fibre ribs and Each 
+    // individual rib is intersected with aerogelSolid to account
+    // for the circular outer boundary and conical central bore.
     // ----------------------------------------------------------------------
 
-    if (!coronasElem.hasAttr(_Unicode(tile_size))) { // tile_size to be read from the XML
+    if (!coronasElem.hasAttr(_Unicode(tile_size))) {
       printout(ERROR, "DRICH_geo", "DRICH square segmentation requires the 'tile_size' attribute.");
       return det;
     }
@@ -468,19 +470,17 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
     const double ribThickness = coronasThickness;
 
     if (!(tileSize > 0.0) || !(ribThickness > 0.0)) {
-      printout(ERROR, "DRICH_geo",
-               "Square segmentation requires positive tile_size and rib thickness.");
+      printout(ERROR, "DRICH_geo", "Square segmentation requires positive tile_size and rib thickness.");
       return det;
     }
 
     const double tilePitch = tileSize + ribThickness;
 
     // Calculate minimum number of tiles required to cover the full aerogel outer diameter.
-    // N tiles have an overall grid width:  N * tileSize + (N - 1) * ribThickness
+    // N tiles have an overall grid width: N * tileSize + (N - 1) * ribThickness
     // ----> N >= (2 * radiatorRmax + ribThickness) / tilePitch
 
     const int nTiles = static_cast<int>(std::ceil((2.0 * radiatorRmax + ribThickness) / tilePitch));
-    const int nRibs  = nTiles - 1;
 
     if (nTiles < 1) {
       printout(ERROR, "DRICH_geo", "Invalid number of tiles calculated for square segmentation.");
@@ -495,70 +495,154 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
 
     if (nTiles == 1) {
 
-      printout(DEBUG, "DRICH_geo",
-               "Only one aerogel tile is required; no internal square ribs created.");
+      printout(DEBUG, "DRICH_geo", "Only one aerogel tile is required; no internal square ribs created.");
 
     } else {
 
-      // Centre the tile grid.
-      // Odd number of tiles:  A complete tile is centred on the beam axis.
-      // Even number of tiles: A grid boundary passes through the beam axis.
+      // --------------------------------------------------------------------
+      // Calculate the total grid width and centre it on the aerogel axis.
+      //
+      // The grid contains N clear tiles and N-1 internal ribs.
+      // No additional ribs are introduced at the external grid boundaries.
+      // --------------------------------------------------------------------
 
-      const double gridOffset = (nTiles % 2 != 0) ? 0.5 * tilePitch : 0.0;
+      const double gridWidth = nTiles * tileSize + (nTiles - 1) * ribThickness;
+      const double gridMin   = -0.5 * gridWidth;
 
-      // The Boolean clipping operation uses the aerogel translated by
-      // -gridOffset. Extend the ribs enough to cover that complete shape.
-      const double ribHalfLength = radiatorRmax + std::abs(gridOffset) + ribThickness;
+      // --------------------------------------------------------------------
+      // Determine whether an individual rectangular rib intersects the
+      // conical aerogel volume.
+      //
+      // This avoids constructing empty Boolean solids for ribs that lie
+      // completely inside the central bore or outside the outer boundary.
+      // The smallest inner radius over the aerogel thickness is used.
+      // --------------------------------------------------------------------
 
-      Box squareRibX(ribThickness / 2.0, ribHalfLength,
-                     structureThickness / 2.0); // Initial Ver. ribs
-      Box squareRibY(ribHalfLength, ribThickness / 2.0,
-                     structureThickness / 2.0); // Initial Hor. ribs
+      const double aerogelRminAtZplus =
+          radiatorRmin + boreDelta * structureThickness / vesselLength;
 
-      Solid ribUnionSolid = UnionSolid(squareRibX, squareRibY); // Rib Union (Cross)
+      const double minimumBoreRadius = (radiatorRmin < aerogelRminAtZplus) ? radiatorRmin : aerogelRminAtZplus;
 
-      const int centralBoundaryIndex = (nTiles + 1) / 2;
+      auto intersectsAerogel = [&](double centerX, double centerY, double halfX, double halfY) {
 
-      for (int i = 1; i <= nRibs; ++i) { // to construct all remaining ribs
+            const double absX = std::abs(centerX);
+            const double absY = std::abs(centerY);
 
-        if (i == centralBoundaryIndex)
-          continue; // initial rib cross is already included
+            // Minimum radial distance between the rectangular rib and the axis.
+            const double dx = (absX > halfX) ? absX - halfX : 0.0;
+            const double dy = (absY > halfY) ? absY - halfY : 0.0;
 
-        // Rib position in the construction coordinate system. After placement by
-        // gridOffset, the physical position is: (i - nTiles / 2) * tilePitch
+            const double minimumRadius = std::hypot(dx, dy);
 
-        const double ribPosition = (static_cast<double>(i) - 0.5 * nTiles) * tilePitch - gridOffset;
+            // Maximum radial distance: the farthest corner of the rectangle.
+            const double maximumRadius = std::hypot(absX + halfX, absY + halfY);
 
-        Transform3D trX(Translation3D(ribPosition, 0.0, 0.0)); // Verical ribs
-        ribUnionSolid = UnionSolid(ribUnionSolid, squareRibX, trX);
+            return (minimumRadius < radiatorRmax && maximumRadius > minimumBoreRadius);
+      };
 
-        Transform3D trY(Translation3D(0.0, ribPosition, 0.0)); // Horizontal ribs
-        ribUnionSolid = UnionSolid(ribUnionSolid, squareRibY, trY);
+      // --------------------------------------------------------------------
+      // Construct the individual tile assemblies.
+      //
+      // Each tile assembly owns:
+      //   - Its right-hand (X) rib, if an adjacent tile exists.
+      //   - Its upper (Y) rib, if an adjacent tile exists.
+      //
+      // This assigns every internal rib to exactly one tile.
+      // The perpendicular ribs meet without overlapping:
+      //   - The vertical rib extends through the upper rib region.
+      //   - The horizontal rib terminates at the vertical rib.
+      //
+      // The aerogel itself remains in the existing aerogelVol.
+      // --------------------------------------------------------------------
+
+      double cellYmin = gridMin;
+
+      for (int j = 0; j < nTiles; ++j) {
+
+        const bool hasTopRib     = (j < nTiles - 1);
+        const double cellHeight  = tileSize + (hasTopRib ? ribThickness : 0.0);
+        const double tileCenterY = cellYmin + 0.5 * cellHeight;
+        double cellXmin          = gridMin;
+
+        for (int i = 0; i < nTiles; ++i) {
+
+          const bool hasRightRib   = (i < nTiles - 1);
+          const double cellWidth   = tileSize + (hasRightRib ? ribThickness : 0.0);
+          const double tileCenterX = cellXmin + 0.5 * cellWidth;
+
+          // One assembly groups all carbon-fibre supports belonging to this particular tile.
+          Assembly tileAssembly(detName + "_aerogel_tile_" + std::to_string(i) + "_" + std::to_string(j));
+          bool hasPlacedRib = false;
+
+          if (hasRightRib) {          // X-DIRECTION RIB (vertical rib)
+
+            const double ribLocalX  = 0.5 * tileSize;
+            const double ribGlobalX = tileCenterX + ribLocalX;
+            const double ribGlobalY = tileCenterY;
+
+            const double ribHalfX = 0.5 * ribThickness;
+            const double ribHalfY = 0.5 * cellHeight;
+
+            // Skip the rib if it does not intersect the aerogel.
+            if (intersectsAerogel(ribGlobalX, ribGlobalY, ribHalfX, ribHalfY)) {
+
+              Box squareRibX(ribHalfX, ribHalfY, structureThickness / 2.0);
+
+              // Express aerogelSolid in the local coordinate system of this individual rib.
+              Transform3D clipTransformX(Translation3D(-ribGlobalX, -ribGlobalY, 0.0));
+
+              IntersectionSolid clippedRibX(squareRibX, aerogelSolid, clipTransformX);
+
+              Volume squareRibXVol(
+                  detName + "_aerogel_square_ribX_" + std::to_string(i) + "_" + std::to_string(j),
+                  clippedRibX, coronasMat);
+
+              squareRibXVol.setVisAttributes(coronasVis);
+
+              // Place the vertical rib inside its tile assembly.
+              tileAssembly.placeVolume(squareRibXVol, Position(ribLocalX, 0.0, 0.0));
+              hasPlacedRib = true;
+            }
+          }
+
+          if (hasTopRib) {          // Y-DIRECTION RIB (horizontal rib)
+
+            // If a right-hand rib exists, shorten the horizontal rib
+            // so that it terminates exactly at the vertical rib.
+            const double ribLocalX = hasRightRib ? -0.5 * ribThickness : 0.0;
+            const double ribLocalY = 0.5 * tileSize;
+
+            const double ribGlobalX = tileCenterX + ribLocalX;
+            const double ribGlobalY = tileCenterY + ribLocalY;
+
+            const double ribHalfX = 0.5 * tileSize;
+            const double ribHalfY = 0.5 * ribThickness;
+
+            // Skip the rib if it does not intersect the aerogel.
+            if (intersectsAerogel(ribGlobalX, ribGlobalY, ribHalfX, ribHalfY)) {
+              
+              Box squareRibY(ribHalfX, ribHalfY, structureThickness / 2.0);
+              // Express aerogelSolid in the local coordinate system of this individual rib.
+              Transform3D clipTransformY(Translation3D(-ribGlobalX, -ribGlobalY, 0.0));
+              IntersectionSolid clippedRibY(squareRibY, aerogelSolid, clipTransformY);
+              Volume squareRibYVol(
+                  detName + "_aerogel_square_ribY_" + std::to_string(i) + "_" + std::to_string(j),
+                  clippedRibY, coronasMat);
+              squareRibYVol.setVisAttributes(coronasVis);
+
+              // Place the horizontal rib inside its tile assembly.
+              tileAssembly.placeVolume(squareRibYVol, Position(ribLocalX, ribLocalY, 0.0));
+              hasPlacedRib = true;
+            }
+          }
+          // Place the completed tile assembly inside the aerogel.
+          // Empty assemblies are not placed.
+          if (hasPlacedRib)aerogelVol.placeVolume(tileAssembly, Position(tileCenterX, tileCenterY, 0.0));
+          cellXmin += cellWidth;
+        }
+        cellYmin += cellHeight;
       }
-
-      // --------------------------------------------------------------------
-      // Clip the square rib grid to the actual aerogel geometry.
-      //
-      // DD4hep applies clipTransform to the second solid (aerogelSolid).
-      // Translate the aerogel by -gridOffset for this Boolean operation.
-      // The resulting rib volume is subsequently placed by +gridOffset.
-      //
-      // This ensures that the final physical geometry is:
-      // (square rib grid + gridOffset) INTERSECTION aerogelSolid
-      // --------------------------------------------------------------------
-
-      Transform3D clipTransform(Translation3D(-gridOffset, -gridOffset, 0.0));
-      IntersectionSolid squareRibStructure(ribUnionSolid, aerogelSolid, clipTransform);
-
-      // Create the carbon-fibre square rib volume.
-      Volume squareRibVol(detName + "_aerogel_square_ribs", squareRibStructure, coronasMat);
-      squareRibVol.setVisAttributes(coronasVis);
-
-      // Place the complete rib structure inside the aerogel.
-      aerogelVol.placeVolume(squareRibVol, Position(gridOffset, gridOffset, 0.0));
-
     } // nTiles > 1
-
   } // Square Tiling with Fixed Tile Size
 
   else {
