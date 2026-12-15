@@ -649,7 +649,7 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
     } // nTiles > 1
   } // Square Tiling with Fixed Tile Size
 
-  else {
+  else if (segmentationType != "unique"){
     printout(ERROR, "DRICH_geo", "Wrong DRICH Aerogel Segmentation");
   }
 
