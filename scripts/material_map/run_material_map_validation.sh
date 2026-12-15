@@ -83,16 +83,21 @@ export ACTS_SEQUENCER_DISABLE_FPEMON=1
 nevents=1000
 nparticles=5000
 njobs=$(( $(nproc) < 4 ? $(nproc) : 4 )) # each scan process needs ~2 GB of memory
+# no material is mapped below eta = -4
+etamin=-5
+etamax=8
 verbose=0
 prefix=""
 suffix=""
 
 function print_the_help {
-  echo "USAGE:    [--nevents <int>] [--nparticles <int>] [--njobs <int>] [--prefix <str>] [--suffix <str>]"
+  echo "USAGE:    [--nevents <int>] [--nparticles <int>] [--njobs <int>] [--etamin <float>] [--etamax <float>] [--prefix <str>] [--suffix <str>]"
   echo "OPTIONAL ARGUMENTS:"
   echo "          --nevents       Number of events (default: $nevents)"
   echo "          --nparticles    Number of particles per event (default: $nparticles)"
   echo "          --njobs         Number of parallel geantino scan processes (default: $njobs)"
+  echo "          --etamin        Minimum geantino eta (default: $etamin)"
+  echo "          --etamax        Maximum geantino eta (default: $etamax)"
   echo "          --prefix        Prefix for generated filenames (default: empty)"
   echo "          --suffix        Suffix for generated filenames (default: empty)"
   echo "          -v,--verbose    Enable verbose output"
@@ -121,6 +126,13 @@ do
       ;;
     --njobs)
       njobs=$2
+    --etamin)
+      etamin=$2
+      shift # past value
+      shift
+      ;;
+    --etamax)
+      etamax=$2
       shift # past value
       shift
       ;;
@@ -172,7 +184,7 @@ for ((job = 0; job < njobs; job++)); do
   n=$(( nevents / njobs + (job < nevents % njobs ? 1 : 0) ))
   (( n > 0 )) || continue
   mkdir -p scan_${job}
-  (cd scan_${job} && python ../material_recording_epic.py -i ${DETECTOR_PATH}/${DETECTOR_CONFIG}.xml -n ${n} --skip ${skip} -t ${nparticles} -o ../${recordingFile%.root}_${job}.root > ../scan_${job}.log 2>&1) &
+  (cd scan_${job} && python ../material_recording_epic.py -i ${DETECTOR_PATH}/${DETECTOR_CONFIG}.xml -n ${n} --skip ${skip} -t ${nparticles} --eta_min=${etamin} --eta_max=${etamax} -o ../${recordingFile%.root}_${job}.root > ../scan_${job}.log 2>&1) &
   pids+=($!)
   skip=$(( skip + n ))
 done
