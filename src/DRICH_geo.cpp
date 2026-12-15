@@ -576,6 +576,7 @@ static Ref_t createDetector(Detector& desc, xml::Handle_t handle, SensitiveDetec
           // One assembly groups all carbon-fibre supports belonging to this particular tile.
           Assembly tileAssembly(detName + "_aerogel_tile_" + std::to_string(i) + "_" +
                                 std::to_string(j));
+          tileAssembly.setVisAttributes(desc.visAttributes("InvisibleWithDaughters"));
           bool hasPlacedRib = false;
 
           if (hasRightRib) { // X-DIRECTION RIB (vertical rib)
