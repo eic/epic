@@ -126,6 +126,9 @@ do
       ;;
     --njobs)
       njobs=$2
+      shift # past value
+      shift
+      ;;
     --etamin)
       etamin=$2
       shift # past value
