@@ -27,8 +27,9 @@ struct Slice {
 };
 struct Stack {
   std::vector<Slice> slices;
-  double thickness = 0;
-  double drift     = -1;
+  double thickness          = 0;
+  double drift              = -1;
+  double driftHalfThickness = 0;
 };
 
 Stack readStack(Detector& det, xml_h region) {
@@ -41,7 +42,8 @@ Stack readStack(Detector& det, xml_h region) {
     if (s.isSensitive()) {
       if (stack.drift >= 0)
         throw std::runtime_error("Duplicate ECT sensitive layer");
-      stack.drift = center;
+      stack.drift              = center;
+      stack.driftHalfThickness = t / 2;
     }
     stack.slices.push_back(
         {s.nameStr(), det.material(s.materialStr()), t, center, s.isSensitive()});
@@ -171,9 +173,12 @@ static Ref_t create_detector(Detector& det, xml_h e, SensitiveDetector sd) {
     // the envelope ACTS derives from a plain tube is applied twice.
     pars.set<double>("envelope_r_min", inset * std::cos(theta) / mm);
     pars.set<double>("envelope_r_max", (outerR - std::hypot(activeOuter, seam)) / mm);
-    const double ipSide = anodeNear ? aa.drift : height - aa.drift;
-    pars.set<double>("envelope_z_min", (reflect ? height - ipSide : ipSide) / mm);
-    pars.set<double>("envelope_z_max", (reflect ? ipSide : height - ipSide) / mm);
+    // ProtoLayer already includes the sensitive gas out to both faces.
+    const double ipSide     = anodeNear ? aa.drift : height - aa.drift;
+    const double nearMargin = ipSide - aa.driftHalfThickness;
+    const double farMargin  = height - ipSide - aa.driftHalfThickness;
+    pars.set<double>("envelope_z_min", (reflect ? farMargin : nearMargin) / mm);
+    pars.set<double>("envelope_z_max", (reflect ? nearMargin : farMargin) / mm);
     for (xml_coll_t lm(layer, _Unicode(layer_material)); lm; ++lm)
       DD4hepDetectorHelper::xmlToProtoSurfaceMaterial(xml_comp_t(lm), pars, "layer_material");
 
