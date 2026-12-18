@@ -82,7 +82,7 @@ export ACTS_SEQUENCER_DISABLE_FPEMON=1
 # Default arguments
 nevents=1000
 nparticles=5000
-njobs=$(( $(nproc) < 4 ? $(nproc) : 4 )) # each scan process needs ~2 GB of memory
+njobs=2 # 4 jobs gave only ~1.7x throughput on the 4 vCPU GitHub runners
 # no material is mapped below eta = -4
 etamin=-5
 etamax=8
@@ -179,6 +179,7 @@ echo "::group::----GEANTINO SCAN------"
 # in the same directory races on the calibrations/ symlinks.
 # TODO: with ACTS >= v48.5, consider the multi-threaded ddsim material recording
 # (acts-project/acts#6304) and the multi-threaded MaterialMapper (acts-project/acts#6331).
+echo "Running ${njobs} geantino scan jobs on $(nproc) CPUs"
 recordingFiles="${recordingFile%.root}_*.root"
 rm -f ${recordingFiles}
 pids=()
