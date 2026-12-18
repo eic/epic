@@ -53,7 +53,6 @@ EOF
     fi
   fi
 done
-# Patch function is possibly unused but retained for future use
 function patch_acts() {
   local url="$1"
   local file="$(basename "$1")"
@@ -62,6 +61,8 @@ function patch_acts() {
     patch -p1 --forward --input="$file" || git apply --whitespace=nowarn "$file"
   fi
 }
+# make the ROOT macros compilable with ACLiC (acts-project/acts#6692)
+patch_acts https://github.com/acts-project/acts/commit/e068eeb6980b42bb2f8ee5e57302bf4e8799bd37.diff
 export PYTHONPATH=$PWD/Examples/Scripts/Python:$PYTHONPATH
 
 # FIXME
@@ -81,6 +82,7 @@ export ACTS_SEQUENCER_DISABLE_FPEMON=1
 # Default arguments
 nevents=1000
 nparticles=5000
+njobs=2 # 4 jobs gave only ~1.7x throughput on the 4 vCPU GitHub runners
 # no material is mapped below eta = -4
 etamin=-5
 etamax=8
@@ -89,10 +91,11 @@ prefix=""
 suffix=""
 
 function print_the_help {
-  echo "USAGE:    [--nevents <int>] [--nparticles <int>] [--etamin <float>] [--etamax <float>] [--prefix <str>] [--suffix <str>]"
+  echo "USAGE:    [--nevents <int>] [--nparticles <int>] [--njobs <int>] [--etamin <float>] [--etamax <float>] [--prefix <str>] [--suffix <str>]"
   echo "OPTIONAL ARGUMENTS:"
   echo "          --nevents       Number of events (default: $nevents)"
   echo "          --nparticles    Number of particles per event (default: $nparticles)"
+  echo "          --njobs         Number of parallel geantino scan processes (default: $njobs)"
   echo "          --etamin        Minimum geantino eta (default: $etamin)"
   echo "          --etamax        Maximum geantino eta (default: $etamax)"
   echo "          --prefix        Prefix for generated filenames (default: empty)"
@@ -118,6 +121,11 @@ do
       ;;
     --nparticles)
       nparticles=$2
+      shift # past value
+      shift
+      ;;
+    --njobs)
+      njobs=$2
       shift # past value
       shift
       ;;
@@ -163,9 +171,33 @@ trackFile="${prefix}material-map${suffix}_mapped.root"
 propFile="${prefix}propagation_material${suffix}"
 
 echo "::group::----GEANTINO SCAN------"
-# output geant4_material_tracks.root
+# output geant4_material_tracks_<job>.root
 # The result of the geantino scan will be a root file containing material tracks. Those contain the direction and production vertex of the geantino, the total material accumulated and all the interaction points in the detector.
-python material_recording_epic.py -i ${DETECTOR_PATH}/${DETECTOR_CONFIG}.xml -n ${nevents} -t ${nparticles} --eta_min=${etamin} --eta_max=${etamax} -o ${recordingFile}
+# The scan is single-threaded, so the events are split over ${njobs} processes. Each process
+# skips the events of the preceding ones, so together they produce exactly the events of a
+# single process. Each process runs in its own directory, because concurrent geometry loading
+# in the same directory races on the calibrations/ symlinks.
+# TODO: with ACTS >= v48.5, consider the multi-threaded ddsim material recording
+# (acts-project/acts#6304) and the multi-threaded MaterialMapper (acts-project/acts#6331).
+echo "Running ${njobs} geantino scan jobs on $(nproc) CPUs"
+recordingFiles="${recordingFile%.root}_*.root"
+rm -f ${recordingFiles}
+pids=()
+skip=0
+for ((job = 0; job < njobs; job++)); do
+  n=$(( nevents / njobs + (job < nevents % njobs ? 1 : 0) ))
+  (( n > 0 )) || continue
+  mkdir -p scan_${job}
+  (cd scan_${job} && python ../material_recording_epic.py -i ${DETECTOR_PATH}/${DETECTOR_CONFIG}.xml -n ${n} --skip ${skip} -t ${nparticles} --eta_min=${etamin} --eta_max=${etamax} -o ../${recordingFile%.root}_${job}.root > ../scan_${job}.log 2>&1) &
+  pids+=($!)
+  skip=$(( skip + n ))
+done
+status=0
+for job in "${!pids[@]}"; do
+  wait ${pids[$job]} || status=$?
+  tail -n 20 scan_${job}.log
+done
+(( status == 0 )) || exit ${status}
 echo "::endgroup::"
 
 echo "::group::-----MAPPING Configuration-----"
@@ -177,8 +209,12 @@ configFile="${prefix}config-map${suffix}.json"
 configFileRegen="${prefix}config-map${suffix}_regenerated.json"
 python Examples/Scripts/MaterialMapping/writeMapConfig.py ${geoFile} ${configFile}
 
+# NOTE: materialmap_config.py and configureMap.py below have no effect on the material map.
+# The mapping (material_mapping_epic.py) takes the surfaces and their binning from the
+# layer_material tags in the compact files (and from src/IP6BeamPipe.cpp for the beampipe),
+# and does not read ${geoFile}. The configured ${geoFile} is only used for the plots below.
+
 # turn on approaches and beampipe surfaces for material mapping
-# you can always manually adjust the mapmaterial flag and binnings in ${configFile}
 python materialmap_config.py -i ${configFile} -o ${configFileRegen}
 
 # turn ${geoFile} into modified ${geoFile} with material binnings
@@ -212,7 +248,7 @@ fi
 
 echo "::group::----MAPPING------------"
 matFormatArgs="--matFileFormat ${matFileFormats}"
-python material_mapping_epic.py --xmlFile ${DETECTOR_PATH}/${DETECTOR_CONFIG}.xml --geoFile ${geoFile} --matFileBase ${matFileBase} --inputRootFile ${recordingFile} ${matFormatArgs}
+python material_mapping_epic.py --xmlFile ${DETECTOR_PATH}/${DETECTOR_CONFIG}.xml --geoFile ${geoFile} --matFileBase ${matFileBase} --inputRootFile "${recordingFiles}" ${matFormatArgs}
 echo "::endgroup::"
 
 echo "::group::----Prepare validation rootfile--------"
@@ -226,10 +262,10 @@ echo "::endgroup::"
 echo "::group::-------Comparison plots---------"
 rm -rf Validation/regenerated
 mkdir -p Validation/regenerated
-root -l -b -q Examples/Scripts/MaterialMapping/Mat_map.C'("'${propFile}_regenerated'.root","'${trackFile}'","Validation/regenerated")'
+root -l -b -q Examples/Scripts/MaterialMapping/Mat_map.C+O'("'${propFile}_regenerated'.root","'${trackFile}'","Validation/regenerated")'
 rm -rf Validation/current
 mkdir -p Validation/current
-root -l -b -q Examples/Scripts/MaterialMapping/Mat_map.C'("'${propFile}_current'.root","'${trackFile}'","Validation/current")'
+root -l -b -q Examples/Scripts/MaterialMapping/Mat_map.C+O'("'${propFile}_current'.root","'${trackFile}'","Validation/current")'
 
 rm -rf Surfaces
 mkdir -p Surfaces/regenerated/ratio_plot
@@ -241,8 +277,8 @@ mkdir -p Surfaces/current/map_plot
 mkdir -p Surfaces/dist_plot
 mkdir -p Surfaces/1D_plot
 
-root -l -b -q Examples/Scripts/MaterialMapping/Mat_map_surface_plot_ratio.C'("'${propFile}_regenerated'.root","'${trackFile}'",-1,"Surfaces/regenerated/ratio_plot","Surfaces/regenerated/prop_plot","Surfaces/regenerated/map_plot","'${geoFile}'")'
-root -l -b -q Examples/Scripts/MaterialMapping/Mat_map_surface_plot_ratio.C'("'${propFile}_current'.root","'${trackFile}'",-1,"Surfaces/current/ratio_plot","Surfaces/current/prop_plot","Surfaces/current/map_plot","'${geoFile}'")'
-root -l -b -q Examples/Scripts/MaterialMapping/Mat_map_surface_plot_dist.C'("'${trackFile}'",-1,"Surfaces/dist_plot","'${geoFile}'")'
-root -l -b -q Examples/Scripts/MaterialMapping/Mat_map_surface_plot_1D.C'("'${trackFile}'",-1,"Surfaces/1D_plot","'${geoFile}'")'
+root -l -b -q Examples/Scripts/MaterialMapping/Mat_map_surface_plot_ratio.C+O'("'${propFile}_regenerated'.root","'${trackFile}'",-1,"Surfaces/regenerated/ratio_plot","Surfaces/regenerated/prop_plot","Surfaces/regenerated/map_plot","'${geoFile}'")'
+root -l -b -q Examples/Scripts/MaterialMapping/Mat_map_surface_plot_ratio.C+O'("'${propFile}_current'.root","'${trackFile}'",-1,"Surfaces/current/ratio_plot","Surfaces/current/prop_plot","Surfaces/current/map_plot","'${geoFile}'")'
+root -l -b -q Examples/Scripts/MaterialMapping/Mat_map_surface_plot_dist.C+O'("'${trackFile}'",-1,"Surfaces/dist_plot","'${geoFile}'")'
+root -l -b -q Examples/Scripts/MaterialMapping/Mat_map_surface_plot_1D.C+O'("'${trackFile}'",-1,"Surfaces/1D_plot","'${geoFile}'")'
 echo "::endgroup::"
