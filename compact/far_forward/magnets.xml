@@ -3,12 +3,21 @@
 
 <lccdd>
   <fields>
-    <field name="B0PF_Magnet" type="MultipoleMagnet">
-      <position x="B0PF_XPosition" y="0" z="B0PF_CenterPosition"/>
-      <rotation x="0" y="B0PF_RotationAngle" z="0"/>
-      <shape type="Tube" rmin="0.0" rmax="B0PF_InnerRadius" dz="B0PF_Length*0.5"/>
-      <coefficient coefficient="B0PF_Bmax*FieldScaleFactor" skew="0.0*tesla"/>
-      <coefficient coefficient="B0PF_GradientMax*FieldScaleFactor" skew="0.0*tesla/m"/>
+    <comment>
+      B0pF: OPERA-3D design field map (Dec 2022, 18 GeV setting) in the coil frame, placed at the yoke
+      center; the field vanishes on the electron beam. Published table on a 1x1x2 cm grid.
+    </comment>
+    <field type="epic_FieldMapB" name="B0PF_Magnet" field_type="magnetic" coord_type="BxByBz"
+           field_map="fieldmaps/B0pF_field_map_2022_12_23_XYZ_coords_cm_T.txt"
+           url="https://github.com/eic/epic-data/raw/f27d7046be8ef6e05ef39024c2d89cab3c642a63/B0pF_field_map_2022_12_23_XYZ_coords_cm_T.txt"
+           cache="$DETECTOR_CACHE:/opt/detector"
+           scale="FieldScaleFactor">
+      <dimensions>
+        <X step="1.0*cm" min="-40*cm" max="5*cm" />
+        <Y step="1.0*cm" min="-35*cm" max="35*cm" />
+        <Z step="2.0*cm" min="-200*cm" max="200*cm" />
+        <translationCoord x="B0PF_Yoke_Center_posX" y="B0PF_Yoke_Center_posY" z="B0PF_Yoke_Center_posZ" />
+      </dimensions>
     </field>
     <field name="B0APF_Magnet" type="MultipoleMagnet">
       <position x="B0APF_XPosition" y="0" z="B0APF_CenterPosition"/>
