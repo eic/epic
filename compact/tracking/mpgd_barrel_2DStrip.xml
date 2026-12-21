@@ -20,7 +20,9 @@
       Segmentation, with a pitch corresponding to that of the actual detector.
       - The other three Sensitive Volumes are Helpers, used only in the
       processing of MC data. The particulars of their segmentation are
-      disregarded by "MPGDTrackerDigi".
+      disregarded by "MPGDTrackerDigi". They are filled with VACUUM ("Void"
+      material), so that rejecting their hits (see "VolumeNameRejectFilter" in
+      "npsim") does not affect the overall deposited energy.
     </comment>
     <constant name="InnerMPGDBarrel_2DStrip"                value="1"/>
 
@@ -146,9 +148,9 @@
         <module_component name="Gas"              thickness="MMGas_thickness"        material="Ar90IsoButane" vis="MPGDGasVis"/>
         <module_component name="Mesh"             thickness="MMMesh_thickness"       material="MMGAS_InoxForMesh" vis="MPGDInoxVis"/>
         <module_component name="BotRadiator"      thickness="MMThickGap_thickness" material="Ar90IsoButane" sensitive="True" key="3" vis="MPGDGasVis"/>
-        <module_component name="phiStripThinGap"  thickness="MMThinGap_thickness"  material="Ar90IsoButane" sensitive="True" key="1" vis="MPGDGasVis"/>
-        <module_component name="ReferenceThinGap" thickness="MMThinGap_thickness"  material="Ar90IsoButane" sensitive="True" key="0" vis="MPGDGasVis"/>
-        <module_component name="ZStripThinGap"    thickness="MMThinGap_thickness"  material="Ar90IsoButane" sensitive="True" key="2" vis="MPGDGasVis"/>
+        <module_component name="phiStripThinGap"  thickness="MMThinGap_thickness"  material="Void"          sensitive="True" key="1" vis="MPGDGasVis"/>
+        <module_component name="ReferenceThinGap" thickness="MMThinGap_thickness"  material="Void"          sensitive="True" key="0" vis="MPGDGasVis"/>
+        <module_component name="ZStripThinGap"    thickness="MMThinGap_thickness"  material="Void"          sensitive="True" key="2" vis="MPGDGasVis"/>
         <module_component name="TopRadiator"      thickness="MMThickGap_thickness" material="Ar90IsoButane" sensitive="True" key="4" vis="MPGDGasVis"/>
         <module_component name="DriftCathode"     thickness="MMCuCathode_thickness"  material="Copper"     vis="TrackerVis"/>
         <module_component name="DriftFR4"         thickness="MMFR4_thickness"        material="Fr4"        vis="TrackerVis"/>
