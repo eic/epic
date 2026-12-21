@@ -4,7 +4,7 @@
 <lccdd>
   <define>
     <comment>
-         This version builds the silicon layers with a structure of LAS, HalfRSU, and curved segments.
+         This version builds the silicon layers with a structure of LAS, HalfRSU, and curved segments. 
          The passive materal is modelled as tessellated solids imported from .gdml files.
     </comment>
 
@@ -14,7 +14,7 @@
     <constant name="SiBarrelSensor_thickness" value="SiBarrelSensorCu_thickness + SiBarrelSensorActiveSi_thickness + SiBarrelSensorInactiveSi_thickness" />
     <constant name="SiBarrelSensorMod_thickness" value="SiBarrelSensor_thickness" />
     <constant name="PassiveStaveThickness" value="8.0*mm" />
-
+    
     <constant name="SiBarrelStave1_length" value="51.3*cm"/>
     <constant name="SiBarrelStave2_length" value="80.3*cm" />
     <constant name="SiBarrelStave1_rc" value="26.5*cm" /> <!-- 26.5 cm is the average radius for inner sub-layer of 262mm and outer of 267mm-->
@@ -40,50 +40,54 @@
    <constant name="SiBarrel2_Module6_Position" value="243.8557*mm" />
    <constant name="SiBarrel2_Module7_Position" value="341.6642*mm" />
 
-    <constant name="SiBarrelLayer1_length" value="SiBarrelStave1_length + 0.3*cm" />
-    <constant name="SiBarrelLayer2_length" value="SiBarrelStave2_length + 2*mm" />
-    <constant name="SiBarrelEnvelope_length" value="SiBarrelLayer2_length + 1*um" />
-    <constant name="SiBarrelLayer_thickness" value="1.6*cm" />
-    <constant name="SiBarrelLayer1_rmin" value="SiBarrelStave1_rc - SiBarrelLayer_thickness / 2" />
-    <constant name="SiBarrelLayer1_rmax" value="SiBarrelLayer1_rmin + SiBarrelLayer_thickness" />
-    <constant name="SiBarrelLayer2_rmin" value="SiBarrelStave2_rc -  SiBarrelLayer_thickness / 2 " />
-    <constant name="SiBarrelLayer2_rmax" value="SiBarrelLayer2_rmin + SiBarrelLayer_thickness" />
+   <constant name="SiBarrelLayer1_length" value="SiBarrelStave1_length + 0.3*cm" />
+   <constant name="SiBarrelLayer2_length" value="SiBarrelStave2_length + 2*mm" />
+   <constant name="SiBarrelEnvelope_length" value="SiBarrelLayer2_length + 1*um" />
+   <constant name="SiBarrelLayer_thickness" value="1.6*cm" />
+   <constant name="SiBarrelLayer1_rmin" value="SiBarrelStave1_rc - SiBarrelLayer_thickness / 2" />
+   <constant name="SiBarrelLayer1_rmax" value="SiBarrelLayer1_rmin + SiBarrelLayer_thickness" />
+   <constant name="SiBarrelLayer2_rmin" value="SiBarrelStave2_rc -  SiBarrelLayer_thickness / 2 " />
+   <constant name="SiBarrelLayer2_rmax" value="SiBarrelLayer2_rmin + SiBarrelLayer_thickness" />
 
    <constant name="SiBarrelSiliconCurveNoSegments" value="5" />
    <constant name="SiBarrelSiliconHeightFromStaveCentre" value="4.35*mm"/>
-    <constant name="HalfRSUwidth" value="19.564*mm" />
-    <constant name="RSUcurvatureRadius" value="90.125*mm" />
-    <constant name="RSUhalfAngle" value="HalfRSUwidth / RSUcurvatureRadius" />
-    <constant name="RSUaxis" value="-RSUcurvatureRadius + SiBarrelSiliconHeightFromStaveCentre"/>
-    <constant name="LEClength" value="4.5*mm" />
-    <constant name="REClength" value="1.5*mm" />
-    <constant name="TileWidth" value="9.324*mm" />
-    <constant name="TileLength" value="3.56*mm" />
-    <constant name="LeftGap" value="0.09*mm" />
-    <constant name="RightGap" value="0.02*mm" />
-    <constant name="InterTileGap" value="0.02*mm" />
-    <constant name="CentralTileGap" value="0.11*mm" />
-    <constant name="CentralTileSpacing" value="0.12*mm" />
-    <constant name="SideTileSpacing" value="0.398*mm" />
-    <constant name="RSUlength" value="LeftGap + 6*TileLength + 4*InterTileGap + CentralTileGap + RightGap" /> <!-- 21.666mm -->
-    <constant name="LASlength_6RSU" value="LEClength + 6*RSUlength + REClength" />
-    <constant name="LASlength_5RSU" value="LEClength + 5*RSUlength + REClength" />
+   <constant name="HalfRSUwidth" value="19.564*mm" />
+   <constant name="RSUcurvatureRadius" value="90.125*mm" />
+   <constant name="RSUhalfAngle" value="HalfRSUwidth / RSUcurvatureRadius" />
+   <constant name="RSUaxis" value="-RSUcurvatureRadius + SiBarrelSiliconHeightFromStaveCentre"/>
+   <constant name="LEClength" value="4.5*mm" />
+   <constant name="REClength" value="1.5*mm" />
+   <constant name="TileWidth" value="9.324*mm" />
+   <constant name="TileLength" value="3.56*mm" />
+   <constant name="LeftGap" value="0.09*mm" />
+   <constant name="RightGap" value="0.02*mm" />
+   <constant name="InterTileGap" value="0.02*mm" />
+   <constant name="CentralTileGap" value="0.11*mm" />
+   <constant name="CentralTileSpacing" value="0.12*mm" />
+   <constant name="SideTileSpacing" value="0.398*mm" />
+   <constant name="RSUlength" value="LeftGap + 6*TileLength + 4*InterTileGap + CentralTileGap + RightGap" /> <!-- 21.666mm -->
+   <constant name="LASlength_6RSU" value="LEClength + 6*RSUlength + REClength" />
+   <constant name="LASlength_5RSU" value="LEClength + 5*RSUlength + REClength" />
 
-
+   <constant name="LASenvelopeClearance" value="0.10*mm"/>
+   <constant name="LASenvelopeRmin"  value="RSUcurvatureRadius - SiBarrelSensorMod_thickness/2 - LASenvelopeClearance"/>
+   <constant name="LASenvelopeRmax" value="RSUcurvatureRadius + SiBarrelSensorMod_thickness/2 + LASenvelopeClearance"/>
+   <constant name="LASenvelopeHalfAngle"  value="RSUhalfAngle + LASenvelopeClearance/RSUcurvatureRadius"/>
+   
     </define>
       <detectors>
         <documentation level="5">
           ### Actual detectors
         </documentation>
-
-           <HalfRSU name="HalfRepeatedSensorUnit"
+        
+           <HalfRSU name="HalfRepeatedSensorUnit"         
         sensor_stack="true"
         sensor_cu_thickness="SiBarrelSensorCu_thickness"
         sensor_active_si_thickness="SiBarrelSensorActiveSi_thickness"
         sensor_inactive_si_thickness="SiBarrelSensorInactiveSi_thickness"
         outer_thickness = "SiBarrelSensorCu_thickness + SiBarrelSensorActiveSi_thickness/2"
         inner_thickness = "PassiveStaveThickness" >
-
+        
          <rsu_component name="CurvedLeftEnd"
              material="Silicon"
              sensitive="false"
@@ -264,7 +268,7 @@
              vis="TrackerLayerVis">
         <position x="0" y="-RSUlength/2 + (LeftGap + 5*TileLength + 3*InterTileGap + CentralTileGap) + InterTileGap/2" z="0.0" />
         </rsu_component>
-
+   
          <rsu_component name="Tile1"
              material="Silicon"
              sensitive="true"
@@ -409,10 +413,10 @@
              vis="TrackerLayerVis">
         <position x="0" y="-RSUlength/2 + LeftGap + 5*TileLength + 4*InterTileGap + CentralTileGap + TileLength/2" z="0.0" />
         </rsu_component>
+        
+        </HalfRSU> 
 
-        </HalfRSU>
-
-
+        
        <detector
       id="TrackerBarrel_0_ID"
       name="SagittaSiBarrel"
@@ -424,16 +428,22 @@
         rmin="SiBarrelLayer1_rmin"
         rmax="SiBarrelLayer1_rmax"
         length="SiBarrelLayer1_length" />
-
-
+        
+        
       <LAS name="LAS_6RSU"
         sensor_stack="true"
         sensor_cu_thickness="SiBarrelSensorCu_thickness"
         sensor_active_si_thickness="SiBarrelSensorActiveSi_thickness"
         sensor_inactive_si_thickness="SiBarrelSensorInactiveSi_thickness">
       <comment> 6-RSU LAS for L3 </comment>
+        <envelope
+        rmin="LASenvelopeRmin"
+        rmax="LASenvelopeRmax"
+        length="LASlength_6RSU + 2*LASenvelopeClearance"
+        half_angle="LASenvelopeHalfAngle"
+        axis="RSUaxis"/>
       <LAS_component name="CurvedLeftEndcap"
-        material="Silicon"
+        material="Silicon" 
         sensitive="false"
         nsegments="2*SiBarrelSiliconCurveNoSegments + 1"
         radius="RSUcurvatureRadius"
@@ -442,59 +452,59 @@
         length= "LEClength"
         thickness="SiBarrelSensorMod_thickness"
         vis="TrackerLayerVis">
-        <position x="0" y="-LASlength_6RSU/2 + LEClength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_6RSU/2 + LEClength/2" z="RSUaxis" />   
       </LAS_component>
-
+      
       <LAS_component name="TopHalfRSU0" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_6RSU/2 + LEClength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_6RSU/2 + LEClength + RSUlength/2" z="RSUaxis" />   
       </LAS_component>
       <LAS_component name="BottomHalfRSU0" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_6RSU/2 + LEClength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_6RSU/2 + LEClength + RSUlength/2" z="RSUaxis" />   
         <rotation x="0.0" y="RSUhalfAngle" z="0.0"/>
       </LAS_component>
 
       <LAS_component name="TopHalfRSU1" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_6RSU/2 + LEClength + RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_6RSU/2 + LEClength + RSUlength + RSUlength/2" z="RSUaxis" />   
       </LAS_component>
       <LAS_component name="BottomHalfRSU1" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_6RSU/2 + LEClength +  RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_6RSU/2 + LEClength +  RSUlength + RSUlength/2" z="RSUaxis" />   
         <rotation x="0.0" y="RSUhalfAngle" z="0.0"/>
       </LAS_component>
 
       <LAS_component name="TopHalfRSU2" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_6RSU/2 + LEClength + 2*RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_6RSU/2 + LEClength + 2*RSUlength + RSUlength/2" z="RSUaxis" />   
       </LAS_component>
       <LAS_component name="BottomHalfRSU2" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_6RSU/2 + LEClength +  2*RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_6RSU/2 + LEClength +  2*RSUlength + RSUlength/2" z="RSUaxis" />   
         <rotation x="0.0" y="RSUhalfAngle" z="0.0"/>
       </LAS_component>
 
       <LAS_component name="TopHalfRSU3" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_6RSU/2 + LEClength + 3*RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_6RSU/2 + LEClength + 3*RSUlength + RSUlength/2" z="RSUaxis" />   
       </LAS_component>
       <LAS_component name="BottomHalfRSU3" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_6RSU/2 + LEClength +  3*RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_6RSU/2 + LEClength +  3*RSUlength + RSUlength/2" z="RSUaxis" />   
         <rotation x="0.0" y="RSUhalfAngle" z="0.0"/>
       </LAS_component>
-
+      
       <LAS_component name="TopHalfRSU4" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_6RSU/2 + LEClength + 4*RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_6RSU/2 + LEClength + 4*RSUlength + RSUlength/2" z="RSUaxis" />   
       </LAS_component>
       <LAS_component name="BottomHalfRSU4" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_6RSU/2 + LEClength +  4*RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_6RSU/2 + LEClength +  4*RSUlength + RSUlength/2" z="RSUaxis" />   
         <rotation x="0.0" y="RSUhalfAngle" z="0.0"/>
       </LAS_component>
-
+      
       <LAS_component name="TopHalfRSU5" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_6RSU/2 + LEClength + 5*RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_6RSU/2 + LEClength + 5*RSUlength + RSUlength/2" z="RSUaxis" />   
       </LAS_component>
       <LAS_component name="BottomHalfRSU5" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_6RSU/2 + LEClength +  5*RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_6RSU/2 + LEClength +  5*RSUlength + RSUlength/2" z="RSUaxis" />   
         <rotation x="0.0" y="RSUhalfAngle" z="0.0"/>
       </LAS_component>
 
      <LAS_component name="CurvedRightEndcap"
-        material="Silicon"
+        material="Silicon" 
         sensitive="false"
         nsegments="2*SiBarrelSiliconCurveNoSegments + 1"
         radius="RSUcurvatureRadius"
@@ -503,29 +513,29 @@
         length= "REClength"
         thickness="SiBarrelSensorMod_thickness"
         vis="TrackerLayerVis">
-        <position x="0" y="LASlength_6RSU/2 - REClength/2" z="RSUaxis" />
+        <position x="0" y="LASlength_6RSU/2 - REClength/2" z="RSUaxis" />   
       </LAS_component>
+      
+      </LAS> 
 
-      </LAS>
-
-
+        
       <comment>Silicon Barrel Modules</comment>
       <module name="Module1" vis="TrackerLayerVis"
         sensor_stack="true"
         sensor_cu_thickness="SiBarrelSensorCu_thickness"
         sensor_active_si_thickness="SiBarrelSensorActiveSi_thickness"
         sensor_inactive_si_thickness="SiBarrelSensorInactiveSi_thickness">
-
+        
         <module_component name="LAS_0" ref="LAS_6RSU">
           <position x="0" y="SiBarrel1_Module0_Position" z= "0"/>
-          <rotation x="0.0" y="180*degree" z="0.0"/>
+  	  <rotation x="0.0" y="180*degree" z="0.0"/>
         </module_component>
         <module_component name="LAS_1" ref="LAS_6RSU">
           <position x="0" y="SiBarrel1_Module1_Position" z= "0"/>
         </module_component>
         <module_component name="LAS_2" ref="LAS_6RSU">
           <position x="0" y="SiBarrel1_Module2_Position" z= "0"/>
-          <rotation x="0.0" y="180*degree" z="0.0"/>
+  	  <rotation x="0.0" y="180*degree" z="0.0"/>
         </module_component>
         <module_component name="LAS_3" ref="LAS_6RSU">
           <position x="0" y="SiBarrel1_Module3_Position" z= "0"/>
@@ -577,15 +587,21 @@
         rmin="SiBarrelLayer2_rmin"
         rmax="SiBarrelLayer2_rmax"
         length="SiBarrelLayer2_length" />
-
+        
         <LAS name="LAS_5RSU"
         sensor_stack="true"
         sensor_cu_thickness="SiBarrelSensorCu_thickness"
         sensor_active_si_thickness="SiBarrelSensorActiveSi_thickness"
         sensor_inactive_si_thickness="SiBarrelSensorInactiveSi_thickness">
       <comment> 5-RSU LAS for L4 </comment>
+       <envelope
+        rmin="LASenvelopeRmin"
+        rmax="LASenvelopeRmax"
+        length="LASlength_5RSU + 2*LASenvelopeClearance"
+        half_angle="LASenvelopeHalfAngle"
+        axis="RSUaxis"/>
       <LAS_component name="CurvedLeftEndcap"
-        material="Silicon"
+        material="Silicon" 
         sensitive="false"
         nsegments="2*SiBarrelSiliconCurveNoSegments + 1"
         radius="RSUcurvatureRadius"
@@ -594,51 +610,51 @@
         length= "LEClength"
         thickness="SiBarrelSensorMod_thickness"
         vis="TrackerLayerVis">
-        <position x="0" y="-LASlength_5RSU/2 + LEClength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_5RSU/2 + LEClength/2" z="RSUaxis" />   
       </LAS_component>
-
+      
       <LAS_component name="TopHalfRSU0" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_5RSU/2 + LEClength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_5RSU/2 + LEClength + RSUlength/2" z="RSUaxis" />   
       </LAS_component>
       <LAS_component name="BottomHalfRSU0" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_5RSU/2 + LEClength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_5RSU/2 + LEClength + RSUlength/2" z="RSUaxis" />   
         <rotation x="0.0" y="RSUhalfAngle" z="0.0"/>
       </LAS_component>
 
       <LAS_component name="TopHalfRSU1" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_5RSU/2 + LEClength + RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_5RSU/2 + LEClength + RSUlength + RSUlength/2" z="RSUaxis" />   
       </LAS_component>
       <LAS_component name="BottomHalfRSU1" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_5RSU/2 + LEClength +  RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_5RSU/2 + LEClength +  RSUlength + RSUlength/2" z="RSUaxis" />   
         <rotation x="0.0" y="RSUhalfAngle" z="0.0"/>
       </LAS_component>
 
       <LAS_component name="TopHalfRSU2" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_5RSU/2 + LEClength + 2*RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_5RSU/2 + LEClength + 2*RSUlength + RSUlength/2" z="RSUaxis" />   
       </LAS_component>
       <LAS_component name="BottomHalfRSU2" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_5RSU/2 + LEClength +  2*RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_5RSU/2 + LEClength +  2*RSUlength + RSUlength/2" z="RSUaxis" />   
         <rotation x="0.0" y="RSUhalfAngle" z="0.0"/>
       </LAS_component>
 
       <LAS_component name="TopHalfRSU3" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_5RSU/2 + LEClength + 3*RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_5RSU/2 + LEClength + 3*RSUlength + RSUlength/2" z="RSUaxis" />   
       </LAS_component>
       <LAS_component name="BottomHalfRSU3" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_5RSU/2 + LEClength +  3*RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_5RSU/2 + LEClength +  3*RSUlength + RSUlength/2" z="RSUaxis" />   
         <rotation x="0.0" y="RSUhalfAngle" z="0.0"/>
       </LAS_component>
-
+      
       <LAS_component name="TopHalfRSU4" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_5RSU/2 + LEClength + 4*RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_5RSU/2 + LEClength + 4*RSUlength + RSUlength/2" z="RSUaxis" />   
       </LAS_component>
       <LAS_component name="BottomHalfRSU4" ref="HalfRepeatedSensorUnit">
-        <position x="0" y="-LASlength_5RSU/2 + LEClength +  4*RSUlength + RSUlength/2" z="RSUaxis" />
+        <position x="0" y="-LASlength_5RSU/2 + LEClength +  4*RSUlength + RSUlength/2" z="RSUaxis" />   
         <rotation x="0.0" y="RSUhalfAngle" z="0.0"/>
       </LAS_component>
 
      <LAS_component name="CurvedRightEndcap"
-        material="Silicon"
+        material="Silicon" 
         sensitive="false"
         nsegments="2*SiBarrelSiliconCurveNoSegments + 1"
         radius="RSUcurvatureRadius"
@@ -647,11 +663,11 @@
         length= "REClength"
         thickness="SiBarrelSensorMod_thickness"
         vis="TrackerLayerVis">
-        <position x="0" y="LASlength_5RSU/2 - REClength/2" z="RSUaxis" />
+        <position x="0" y="LASlength_5RSU/2 - REClength/2" z="RSUaxis" />   
       </LAS_component>
-
-      </LAS>
-
+      
+      </LAS> 
+        
       <comment>Silicon Barrel Modules</comment>
       <module name="Module1" vis="TrackerLayerVis"
         sensor_stack="true"
@@ -661,28 +677,28 @@
 
         <module_component name="LAS_0" ref="LAS_5RSU">
           <position x="0" y="SiBarrel2_Module0_Position" z= "0"/>
-          <rotation x="0.0" y="180*degree" z="0.0"/>
+  	  <rotation x="0.0" y="180*degree" z="0.0"/>
         </module_component>
         <module_component name="LAS_1" ref="LAS_5RSU">
           <position x="0" y="SiBarrel2_Module1_Position" z= "0"/>
         </module_component>
         <module_component name="LAS_2" ref="LAS_5RSU">
           <position x="0" y="SiBarrel2_Module2_Position" z= "0"/>
-          <rotation x="0.0" y="180*degree" z="0.0"/>
+  	  <rotation x="0.0" y="180*degree" z="0.0"/>
         </module_component>
         <module_component name="LAS_3" ref="LAS_5RSU">
           <position x="0" y="SiBarrel2_Module3_Position" z= "0"/>
         </module_component>
         <module_component name="LAS_4" ref="LAS_5RSU">
           <position x="0" y="SiBarrel2_Module4_Position" z= "0"/>
-          <rotation x="0.0" y="180*degree" z="0.0"/>
+  	  <rotation x="0.0" y="180*degree" z="0.0"/>
         </module_component>
         <module_component name="LAS_5" ref="LAS_5RSU">
           <position x="0" y="SiBarrel2_Module5_Position" z= "0"/>
         </module_component>
         <module_component name="LAS_6" ref="LAS_5RSU">
           <position x="0" y="SiBarrel2_Module6_Position" z= "0"/>
-          <rotation x="0.0" y="180*degree" z="0.0"/>
+  	  <rotation x="0.0" y="180*degree" z="0.0"/>
         </module_component>
         <module_component name="LAS_7" ref="LAS_5RSU">
           <position x="0" y="SiBarrel2_Module7_Position" z= "0"/>
