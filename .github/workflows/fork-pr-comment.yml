@@ -1,0 +1,11 @@
+name: Comment on fork pull requests
+
+on:
+  pull_request_target:
+    types: [opened]
+
+jobs:
+  comment:
+    permissions:
+      pull-requests: write
+    uses: eic/actions/.github/workflows/fork-pr-comment.yml@main

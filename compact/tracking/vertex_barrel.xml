@@ -5,7 +5,7 @@
   <define>
     <constant name="SiVertexSensorCu_thickness"         value="2.5*um" />
     <constant name="SiVertexSensorActiveSi_thickness"   value="14*um" />
-    <constant name="SiVertexSensorInactiveSi_thickness" value="36*um" />
+    <constant name="SiVertexSensorInactiveSi_thickness" value="33.5*um" />
     <constant name="SiVertexSensor_thickness"
       value="SiVertexSensorCu_thickness + SiVertexSensorActiveSi_thickness + SiVertexSensorInactiveSi_thickness" />
     <comment>Radial order: inactive Si (substrate), active Si (epitaxial), then Cu (metal layer) at larger R.</comment>

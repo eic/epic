@@ -361,46 +361,48 @@ static Ref_t createDetector(Detector& desc, xml_h e, SensitiveDetector sens) {
     det_volume.placeVolume(dirc_module, tr).addPhysVolID("module", i);
   }
 
-  //---- Construct Assembly dirc_support
+  //---- Construct Assembly dirc_support (optional, only if <support> is present)
   //
   //    dirc_support contains
   //            "rail_trap" -> Volume "rail_vol"
   //
-  xml_comp_t xml_support = xml_det.child(_U(support));
-  Assembly dirc_support("DIRCSupport");
-  dirc_support.setVisAttributes(desc.visAttributes(xml_support.visStr()));
+  if (xml_det.hasChild(_U(support))) {
+    xml_comp_t xml_support = xml_det.child(_U(support));
+    Assembly dirc_support("DIRCSupport");
+    dirc_support.setVisAttributes(desc.visAttributes(xml_support.visStr()));
 
-  //---- Rail
-  xml_comp_t xml_rail = xml_support.child(_Unicode(rail));
-  xml_dim_t rail_pos  = xml_rail.position();
+    //---- Rail
+    xml_comp_t xml_rail = xml_support.child(_Unicode(rail));
+    xml_dim_t rail_pos  = xml_rail.position();
 
-  double rail_height = (xml_rail.rmax() - xml_rail.rmin()) * cos(dphi / 2);
-  double rail_width_at_rmax =
-      xml_rail.width() + 2 * (xml_rail.rmax() - xml_rail.rmin()) * sin(dphi / 2);
-  double rail_width_at_rmin = xml_rail.width();
-  double rail_length        = xml_rail.length();
-  Trap rail_trap("rail_trap", rail_length / 2, 0, 0, rail_height / 2, rail_width_at_rmin / 2,
-                 rail_width_at_rmax / 2, 0, rail_height / 2, rail_width_at_rmin / 2,
-                 rail_width_at_rmax / 2, 0);
-  Volume rail_vol("rail_vol", rail_trap, desc.material(xml_rail.materialStr()));
-  rail_vol.setVisAttributes(desc.visAttributes(xml_rail.visStr()));
+    double rail_height = (xml_rail.rmax() - xml_rail.rmin()) * cos(dphi / 2);
+    double rail_width_at_rmax =
+        xml_rail.width() + 2 * (xml_rail.rmax() - xml_rail.rmin()) * sin(dphi / 2);
+    double rail_width_at_rmin = xml_rail.width();
+    double rail_length        = xml_rail.length();
+    Trap rail_trap("rail_trap", rail_length / 2, 0, 0, rail_height / 2, rail_width_at_rmin / 2,
+                   rail_width_at_rmax / 2, 0, rail_height / 2, rail_width_at_rmin / 2,
+                   rail_width_at_rmax / 2, 0);
+    Volume rail_vol("rail_vol", rail_trap, desc.material(xml_rail.materialStr()));
+    rail_vol.setVisAttributes(desc.visAttributes(xml_rail.visStr()));
 
-  //---- Place rail inside dirc_support
-  Position rail_position(rail_pos.x(), rail_pos.y(), rail_pos.z());
-  RotationZ rail_rotation(-M_PI / 2.);
-  dirc_support.placeVolume(rail_vol, Transform3D(rail_rotation, rail_position));
+    //---- Place rail inside dirc_support
+    Position rail_position(rail_pos.x(), rail_pos.y(), rail_pos.z());
+    RotationZ rail_rotation(-M_PI / 2.);
+    dirc_support.placeVolume(rail_vol, Transform3D(rail_rotation, rail_position));
 
-  //---- Place copies of dirc_support in det_volume
-  for (int i = 0; i < module_repeat; i++) {
-    double phi = dphi * i + dphi / 2;
-    double x   = RailRadius * cos(phi);
-    double y   = RailRadius * sin(phi);
-    Transform3D tr(RotationZ(phi), Position(x, y, 0));
-    det_volume.placeVolume(dirc_support, tr);
-    //
-    printout(DEBUG, "DIRC_geo", "support. i= %2d \t phi= %6.2f \t x=%12.4f \t y=%12.4f", i, phi, x,
-             y);
-    //
+    //---- Place copies of dirc_support in det_volume
+    for (int i = 0; i < module_repeat; i++) {
+      double phi = dphi * i + dphi / 2;
+      double x   = RailRadius * cos(phi);
+      double y   = RailRadius * sin(phi);
+      Transform3D tr(RotationZ(phi), Position(x, y, 0));
+      det_volume.placeVolume(dirc_support, tr);
+      //
+      printout(DEBUG, "DIRC_geo", "support. i= %2d \t phi= %6.2f \t x=%12.4f \t y=%12.4f", i, phi,
+               x, y);
+      //
+    }
   }
 
   printout(DEBUG, "DIRC_geo", "---- end hpDIRC geometry ----");

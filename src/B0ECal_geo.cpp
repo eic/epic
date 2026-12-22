@@ -98,15 +98,15 @@ static tuple<Volume, Position> build_module(Detector& desc, xml::Collection_t& p
       return make_tuple(modVol, Position{sx, sy, sz});
     }
     auto wrpMat = desc.material(wrp.attr<string>(_Unicode(material)));
-    Box wrpShape((sx + thickness) / 2., (sy + thickness) / 2., sz / 2.);
+    Box wrpShape((sx + 2. * thickness) / 2., (sy + 2. * thickness) / 2., sz / 2.);
     Volume wrpVol("wrapper_vol", wrpShape, wrpMat);
     wrpVol.placeVolume(modVol, Position(0., 0., 0.));
     wrpVol.setVisAttributes(desc.visAttributes(wrp.attr<string>(_Unicode(vis))));
-    return make_tuple(wrpVol, Position{sx + thickness, sy + thickness, sz});
+    return make_tuple(wrpVol, Position{sx + 2. * thickness, sy + 2. * thickness, sz});
   }
 }
 
-// place modules, id must be provided
+// Place modules with explicit or sequential IDs.
 static tuple<int, int> add_individuals(
     std::function<tuple<Volume, Position>(Detector&, xml_coll_t&, SensitiveDetector&)> build_module,
     Detector& desc, Assembly& env, xml_coll_t& plm, SensitiveDetector& sens, int sid) {
@@ -120,7 +120,7 @@ static tuple<int, int> add_individuals(
     Position rot(dd4hep::getAttrOrDefault<double>(pl, _Unicode(rotx), 0.),
                  dd4hep::getAttrOrDefault<double>(pl, _Unicode(roty), 0.),
                  dd4hep::getAttrOrDefault<double>(pl, _Unicode(rotz), 0.));
-    auto mid = pl.attr<int>(_Unicode(id));
+    auto mid = dd4hep::getAttrOrDefault<int>(pl, _Unicode(id), nmodules + 1);
     Transform3D tr =
         Translation3D(pos.x(), pos.y(), pos.z()) * RotationZYX(rot.z(), rot.y(), rot.x());
     auto modPV = env.placeVolume(modVol, tr);

@@ -81,12 +81,6 @@
     <constant name="DIRCGlue_thickness"     value="0.025 * mm"/>
     <constant name="DIRCBar_length"         value="114.00 * cm"/>
     <constant name="DIRCBar_center"         value="76.5875 * cm" comment="Radial position of center of bar"/>
-
-    <!-- Rail -->
-    <constant name="DIRCRail_rmin"          value="InnerDetectorBarrelSupportCylinder_rmax"/>
-    <constant name="DIRCRail_rmax"          value="EcalBarrel_rmin"/>
-    <constant name="DIRCRail_width"         value="2 * (DIRCRail_rmax - DIRCRail_rmin) * sin(360*degree / DIRCBox_count / 2)"/>
-    <constant name="DIRCRail_vol_R"         value="77.05 * cm" comment="DIRC support rail radius does not move with barplane"/>
   </define>
 
   <materials>
@@ -189,19 +183,11 @@
           vis="DIRCMCP"
         />
       </module>
-      <support>
-        <comment>
-          Rail is a triangle with its point on the carbon fiber support cylinder,
-          and its edges perpendicular to the DIRC planes (30 degree opening angle).
-          The width is the length of the outer chord, with addition of the width
-          specified below to avoid singular points of contact with the cylinder.
-        </comment>
-        <rail rmin="DIRCRail_rmin" rmax="DIRCRail_rmax" width="2*mm"
-              length="DIRCBar_count_z * DIRCBar_length"
-              material="Aluminum">
-          <position x="(DIRCRail_rmax + DIRCRail_rmin) / 2.0 - DIRCRail_vol_R" y="0" z="0"/>
-        </rail>
-      </support>
+      <comment>
+        The DIRC/MPGD aluminum support rails are no longer part of the design and are
+        not built. DIRC_geo.cpp still builds them if a support element with a rail child
+        is added back here.
+      </comment>
     </detector>
   </detectors>
 
