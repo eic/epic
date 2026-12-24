@@ -1,6 +1,6 @@
 --- a/Examples/Scripts/MaterialMapping/writeMapConfig.py
 +++ b/Examples/Scripts/MaterialMapping/writeMapConfig.py
-@@ -34,7 +34,10 @@
+@@ -34,7 +34,10 @@ def getSurfaceMaterial(mat):
      if "sensitive" in mat:
          outputmat["layer"] = mat["layer"]
          outputmat["sensitive"] = "X"
@@ -12,7 +12,7 @@
      material["mapMaterial"] = False
      material["mappingType"] = mat["value"]["material"]["mappingType"]
      bound["type"] = mat["value"]["bounds"]["type"]
-@@ -103,7 +106,10 @@
+@@ -103,7 +106,10 @@ with open(inFileName, "r") as json_file:
 
          if "sensitive" in entry:
              if "approach" not in entry:

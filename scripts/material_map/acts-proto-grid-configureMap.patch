@@ -1,6 +1,6 @@
 --- a/Examples/Scripts/MaterialMapping/configureMap.py
 +++ b/Examples/Scripts/MaterialMapping/configureMap.py
-@@ -32,6 +32,23 @@
+@@ -32,6 +32,43 @@ else:
      confFileName = sys.argv[2]
 
 
@@ -8,23 +8,43 @@
 +    # proto-grid templates (e.g. DD4hep layer_material) carry axis_specs
 +    # instead of a binUtility; only the bin counts are configurable
 +    if "binUtility" in material:
-+        return material["binUtility"]["binningdata"]
-+    return material.get("axis_specs")
++        return "binUtility", [
++            (axis.get("value"), axis)
++            for axis in material["binUtility"]["binningdata"] or []
++        ]
++    if "axis_specs" in material:
++        return "axis_specs", [
++            (axis.get("direction"), axis) for axis in material["axis_specs"]
++        ]
++    return None, []
 +
 +
 +def copyBins(entry, conf):
-+    entryAxes = binningAxes(entry["value"]["material"])
-+    confAxes = binningAxes(conf["value"]["material"])
-+    if entryAxes is None or confAxes is None or len(entryAxes) != len(confAxes):
++    entryKind, entryAxes = binningAxes(entry["value"]["material"])
++    confKind, confAxes = binningAxes(conf["value"]["material"])
++    if entryKind == confKind:
++        if len(entryAxes) == len(confAxes):
++            for (_, axis), (_, confAxis) in zip(entryAxes, confAxes):
++                axis["bins"] = confAxis["bins"]
 +        return
-+    for bin, confBin in zip(entryAxes, confAxes):
-+        bin["bins"] = confBin["bins"]
++    # The representations may order the axes differently (e.g. phi/r vs r/phi
++    # on discs), so match them by direction
++    normalize = {"AxisRPhi": "AxisPhi"}
++    confBins = {
++        normalize.get(direction, direction): confAxis["bins"]
++        for direction, confAxis in confAxes
++        if direction is not None
++    }
++    for direction, axis in entryAxes:
++        direction = normalize.get(direction, direction)
++        if direction in confBins:
++            axis["bins"] = confBins[direction]
 +
 +
  with open(inFileName, "r+") as json_file:
      with open(confFileName, "r") as config_file:
          config = json.load(config_file)
-@@ -57,14 +74,7 @@
+@@ -57,14 +94,7 @@ with open(inFileName, "r+") as json_file:
                                  entry["value"]["material"]["mappingType"] = conf[
                                      "value"
                                  ]["material"]["mappingType"]
@@ -40,7 +60,7 @@
                                  continue
                          continue
 
-@@ -83,14 +93,7 @@
+@@ -83,14 +113,7 @@ with open(inFileName, "r+") as json_file:
                              entry["value"]["material"]["mappingType"] = conf["value"][
                                  "material"
                              ]["mappingType"]
@@ -56,7 +76,7 @@
                              continue
                      continue
 
-@@ -109,14 +112,7 @@
+@@ -109,14 +132,7 @@ with open(inFileName, "r+") as json_file:
                              entry["value"]["material"]["mappingType"] = conf["value"][
                                  "material"
                              ]["mappingType"]
@@ -72,7 +92,7 @@
                              continue
                      continue
 
-@@ -136,14 +132,7 @@
+@@ -136,14 +152,7 @@ with open(inFileName, "r+") as json_file:
                              entry["value"]["material"]["mappingType"] = conf["value"][
                                  "material"
                              ]["mappingType"]
