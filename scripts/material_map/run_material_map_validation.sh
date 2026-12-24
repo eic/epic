@@ -11,10 +11,9 @@ if [[ -z ${DETECTOR_PATH} ]] ; then
 fi
 
 # Download required Acts files
-ACTS_VERSION="v47.7.0"
+ACTS_VERSION="v48.5.0"
 ACTS_URL="https://github.com/acts-project/acts/raw/"
 ACTS_FILES=(
-  "Examples/Scripts/Python/geometry.py"
   "Examples/Scripts/Python/material_mapping.py"
   "Examples/Scripts/Python/material_recording.py"
   "Examples/Scripts/Python/material_validation.py"
@@ -50,6 +49,11 @@ diff -aru a/Examples/Scripts/MaterialMapping/Mat_map.C b/Examples/Scripts/Materi
      eta_0->Draw("Same");
      eta_1p->Draw("Same");
 EOF
+    fi
+    if [ "${file}" = "Examples/Scripts/MaterialMapping/writeMapConfig.py" ] ||
+       [ "${file}" = "Examples/Scripts/MaterialMapping/configureMap.py" ] ; then
+      # handle proto-grid templates produced by DD4hep layer_material since Acts v48
+      patch -p1 < acts-proto-grid-$(basename ${file} .py).patch
     fi
   fi
 done

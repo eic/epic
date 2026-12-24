@@ -4,12 +4,12 @@
 
 import os
 import argparse
-from pathlib import Path
 
 import acts
+from acts.json import MaterialMapJsonConverter
+from acts.examples.json import JsonMaterialWriter, JsonFormat
 
 import epic
-from geometry import runGeometry
 
 if "__main__" == __name__:
     p = argparse.ArgumentParser(
@@ -37,28 +37,22 @@ if "__main__" == __name__:
 
     detector = epic.getDetector(args.xmlFile)
     trackingGeometry = detector.trackingGeometry()
-    decorators = detector.contextDecorators()
 
-    import tempfile
-    import shutil
-
-    # Generate geometry to a temporary directory, then rename the output file
-    tmpdir = Path(tempfile.mkdtemp())
-    try:
-        runGeometry(
-            trackingGeometry,
-            decorators,
-            outputDir=tmpdir,
-            outputObj=False,
-            outputCsv=False,
-            outputSurfacesJson=True,
-        )
-        # Move the generated geometry-map.json to the desired output name
-        src_file = tmpdir / "geometry-map.json"
-        dst_file = Path.cwd() / f"{args.outputName}.json"
-        if src_file.exists():
-            shutil.move(str(src_file), str(dst_file))
-        else:
-            raise FileNotFoundError(f"Expected geometry file not found at {src_file}")
-    finally:
-        shutil.rmtree(tmpdir)
+    # Acts v48 geometry.py writes the versioned material document, which has no
+    # surface bounds. writeMapConfig.py, configureMap.py and the Mat_map*.C
+    # macros still read the legacy layout, so write that directly.
+    jmConverterCfg = MaterialMapJsonConverter.Config(
+        processSensitives=True,
+        processApproaches=True,
+        processRepresenting=True,
+        processBoundaries=True,
+        processVolumes=True,
+        processNonMaterial=True,
+        context=acts.GeometryContext.dangerouslyDefaultConstruct(),
+    )
+    JsonMaterialWriter(
+        level=acts.logging.WARNING,
+        converterCfg=jmConverterCfg,
+        fileName=args.outputName,
+        writeFormat=JsonFormat.Json,
+    ).write(trackingGeometry)

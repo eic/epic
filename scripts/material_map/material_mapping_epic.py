@@ -7,12 +7,10 @@ import argparse
 from pathlib import Path
 
 import acts
+from acts.json import MaterialMapJsonConverter
+from acts.examples.json import JsonMaterialWriter, JsonFormat
+from acts.examples.root import RootMaterialWriter
 from material_mapping import runMaterialMapping
-
-try:
-    from acts.examples.json import JsonFormat
-except ImportError:
-    from acts.examples import JsonFormat
 
 import epic
 
@@ -71,9 +69,34 @@ if "__main__" == __name__:
 
     outputFileBase = os.path.join(os.getcwd(), args.matFileBase)
 
-    runMaterialMapping(
+    s, mapping = runMaterialMapping(
         surfaces=materialSurfaces,
         inputFile=Path(args.inputRootFile),
         outputFileBase=outputFileBase,
-        outputMapFormats=mapFormats,
-    ).run()
+    )
+    s.run()
+
+    # Acts v48 no longer writes the maps from runMaterialMapping. Write the
+    # legacy formats, as read by EICrecon, from the mapping result.
+    jmConverterCfg = MaterialMapJsonConverter.Config(
+        processSensitives=True,
+        processApproaches=True,
+        processRepresenting=True,
+        processBoundaries=True,
+        processVolumes=False,
+    )
+    jsonFormats = {"json": JsonFormat.Json, "cbor": JsonFormat.Cbor}
+    for fmt in mapFormats:
+        if fmt in jsonFormats:
+            # the writer appends the extension for the format
+            JsonMaterialWriter(
+                level=acts.logging.INFO,
+                converterCfg=jmConverterCfg,
+                fileName=outputFileBase + "_map",
+                writeFormat=jsonFormats[fmt],
+            ).writeMaterial(mapping.material)
+        elif fmt == "root":
+            RootMaterialWriter(
+                level=acts.logging.INFO,
+                filePath=outputFileBase + "_map.root",
+            ).writeMaterial(mapping.material)

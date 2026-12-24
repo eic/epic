@@ -1,0 +1,90 @@
+--- a/Examples/Scripts/MaterialMapping/configureMap.py
++++ b/Examples/Scripts/MaterialMapping/configureMap.py
+@@ -32,6 +32,23 @@
+     confFileName = sys.argv[2]
+
+
++def binningAxes(material):
++    # proto-grid templates (e.g. DD4hep layer_material) carry axis_specs
++    # instead of a binUtility; only the bin counts are configurable
++    if "binUtility" in material:
++        return material["binUtility"]["binningdata"]
++    return material.get("axis_specs")
++
++
++def copyBins(entry, conf):
++    entryAxes = binningAxes(entry["value"]["material"])
++    confAxes = binningAxes(conf["value"]["material"])
++    if entryAxes is None or confAxes is None or len(entryAxes) != len(confAxes):
++        return
++    for bin, confBin in zip(entryAxes, confAxes):
++        bin["bins"] = confBin["bins"]
++
++
+ with open(inFileName, "r+") as json_file:
+     with open(confFileName, "r") as config_file:
+         config = json.load(config_file)
+@@ -57,14 +74,7 @@
+                                 entry["value"]["material"]["mappingType"] = conf[
+                                     "value"
+                                 ]["material"]["mappingType"]
+-                                ibin = 0
+-                                for bin in entry["value"]["material"]["binUtility"][
+-                                    "binningdata"
+-                                ]:
+-                                    bin["bins"] = conf["value"]["material"][
+-                                        "binUtility"
+-                                    ]["binningdata"][ibin]["bins"]
+-                                    ibin = ibin + 1
++                                copyBins(entry, conf)
+                                 continue
+                         continue
+
+@@ -83,14 +93,7 @@
+                             entry["value"]["material"]["mappingType"] = conf["value"][
+                                 "material"
+                             ]["mappingType"]
+-                            ibin = 0
+-                            for bin in entry["value"]["material"]["binUtility"][
+-                                "binningdata"
+-                            ]:
+-                                bin["bins"] = conf["value"]["material"]["binUtility"][
+-                                    "binningdata"
+-                                ][ibin]["bins"]
+-                                ibin = ibin + 1
++                            copyBins(entry, conf)
+                             continue
+                     continue
+
+@@ -109,14 +112,7 @@
+                             entry["value"]["material"]["mappingType"] = conf["value"][
+                                 "material"
+                             ]["mappingType"]
+-                            ibin = 0
+-                            for bin in entry["value"]["material"]["binUtility"][
+-                                "binningdata"
+-                            ]:
+-                                bin["bins"] = conf["value"]["material"]["binUtility"][
+-                                    "binningdata"
+-                                ][ibin]["bins"]
+-                                ibin = ibin + 1
++                            copyBins(entry, conf)
+                             continue
+                     continue
+
+@@ -136,14 +132,7 @@
+                             entry["value"]["material"]["mappingType"] = conf["value"][
+                                 "material"
+                             ]["mappingType"]
+-                            ibin = 0
+-                            for bin in entry["value"]["material"]["binUtility"][
+-                                "binningdata"
+-                            ]:
+-                                bin["bins"] = conf["value"]["material"]["binUtility"][
+-                                    "binningdata"
+-                                ][ibin]["bins"]
+-                                ibin = ibin + 1
++                            copyBins(entry, conf)
+                             continue
+                     continue
+         data["Volumes"] = config["Volumes"]
