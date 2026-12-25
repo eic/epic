@@ -31,6 +31,9 @@ def main():
         "-n", "--events", type=int, default=1000, help="Number of events to generate"
     )
     p.add_argument(
+        "--skip", type=int, default=0, help="Number of events to skip (to split a scan over several processes)"
+    )
+    p.add_argument(
         "-t", "--tracks", type=int, default=100, help="Particle tracks per event"
     )
     p.add_argument(
@@ -58,7 +61,7 @@ def main():
 
     runMaterialRecording(
         detector=detector,
-        s=acts.examples.Sequencer(events=args.events, numThreads=1),
+        s=acts.examples.Sequencer(events=args.events, skip=args.skip, numThreads=1),
         tracksPerEvent=args.tracks,
         etaRange=(args.eta_min, args.eta_max),
         outputFileBase=os.path.join(os.getcwd(), args.outputName.replace(".root", "")),

@@ -6,3 +6,5 @@ plots/
 *.diff
 *.cbor
 *.json
+scan_*/
+scan_*.log
