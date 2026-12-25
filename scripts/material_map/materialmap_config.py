@@ -60,8 +60,11 @@ for vv in np.arange(1,1+len(dd['Surfaces'])):
             if tt['value']['bounds']['type']=='CylinderBounds':
             # print (dd['Surfaces'][str(vv)][ii])
                 dd['Surfaces'][str(vv)][ii]['value']['material']['mapMaterial']=True
-                dd['Surfaces'][str(vv)][ii]['value']['material']['binUtility']['binningdata'][0]['bins']=36
-                dd['Surfaces'][str(vv)][ii]['value']['material']['binUtility']['binningdata'][1]['bins']=200
+                mat = dd['Surfaces'][str(vv)][ii]['value']['material']
+                ## proto-grid templates (Acts >= v48) carry axis_specs instead of binUtility
+                axes = mat['binUtility']['binningdata'] if 'binUtility' in mat else mat['axis_specs']
+                axes[0]['bins']=36
+                axes[1]['bins']=200
 
 
 with open(out_name, "w") as outfile:
