@@ -327,10 +327,6 @@
           <module x="25.550*mm" y="59.750*mm"/>
           <module x="25.550*mm" y="-59.750*mm"/>
           <module x="25.550*mm" y="-105.750*mm"/>
-          <module x="55.550*mm" y="136.283*mm"/>
-          <module x="55.550*mm" y="90.283*mm"/>
-          <module x="55.550*mm" y="-90.283*mm"/>
-          <module x="55.550*mm" y="-136.283*mm"/>
         </face>
       </module_layout>
       <module_layout name="B0ModuleLayout_St2">
@@ -377,10 +373,6 @@
           <module x="25.550*mm" y="59.750*mm"/>
           <module x="25.550*mm" y="-59.750*mm"/>
           <module x="25.550*mm" y="-105.750*mm"/>
-          <module x="55.550*mm" y="135.527*mm"/>
-          <module x="55.550*mm" y="89.527*mm"/>
-          <module x="55.550*mm" y="-89.527*mm"/>
-          <module x="55.550*mm" y="-135.527*mm"/>
         </face>
       </module_layout>
       <module_layout name="B0ModuleLayout_St3">
