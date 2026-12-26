@@ -487,11 +487,6 @@
     <composite n="2" ref="C"/>
     <composite n="4" ref="H"/>
   </material>
-  <material name="WSciFi_UCLA_Abs">
-    <D type="density" value="12.4" unit="g / cm3"/>
-    <fraction n="0.96" ref="W"/>
-    <fraction n="0.04" ref="Polystyrene"/>
-  </material>
   <material name="SciFiPb_Scintillator">
     <D type="density" value="1.049" unit="g / cm3"/>
     <fraction n="0.077" ref="H"/>
