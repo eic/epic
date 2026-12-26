@@ -482,12 +482,6 @@
     <fraction n="0.0826586" ref="C"/>
     <fraction n="0.0173414" ref="H"/>
   </material>
-  <material name="ZDC_WSciFiMixture">
-    <D type="density" value="10.17" unit="g/cm3"/>
-    <composite n="0.950"  ref="W"/>
-    <composite n="0.009" ref="H"/>
-    <composite n="0.041"  ref="C"/>
-  </material>
   <material name="ZDC_Polyethylene">
     <D type="density" value="0.96" unit="g/cm3"/>
     <composite n="2" ref="C"/>
