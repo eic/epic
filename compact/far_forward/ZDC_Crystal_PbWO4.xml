@@ -24,7 +24,7 @@
 
 
 
-    <constant name="ZDC_Crystal_cell_width"     value="3.*cm"/>
+    <constant name="ZDC_Crystal_cell_width"     value="2.*cm"/>
     <constant name="ZDC_Crystal_cell_length"    value="7.*cm"/>
     <constant name="ZDC_Crystal_frame_thickness"  value="0.3*mm"/>
     <constant name="ZDC_Crystal_active_x"       value="ZDC_width"/>
@@ -51,12 +51,12 @@
       <module name="tower" nx="ZDC_Crystal_nx" ny="ZDC_Crystal_ny">
         <tower name="crystal"
                cellx="ZDC_Crystal_cell_width" celly="ZDC_Crystal_cell_width" thickness="ZDC_Crystal_cell_length"
-               material="LYSO" vis="AnlGold" sensitive="true"/>
+               material="PbWO4" vis="AnlGold" sensitive="true"/>
         <socket name="socket"
                 cellx="ZDC_Crystal_cell_width" celly="ZDC_Crystal_cell_width" thickness="ZDC_Crystal_APD_socket_z"
                 material="ZDC_Polyethylene" vis="AnlTeal" />
       </module>
-      <support  material="CarbonFiber" vis="AnlLightGray" sizez="ZDC_Crystal_cell_length" thickness="ZDC_Crystal_frame_thickness"/>
+      <support  material="Aluminum" vis="AnlLightGray" sizez="ZDC_Crystal_cell_length" thickness="ZDC_Crystal_frame_thickness"/>
 
     </detector>
   </detectors>
