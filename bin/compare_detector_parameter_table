@@ -76,11 +76,6 @@ if __name__ == '__main__':
             help='Path or url to the SIMULATION parameter table (csv or html).'
             )
     parser.add_argument(
-            '--template',
-            default='https://raw.githubusercontent.com/eic/epic/main/templates/DetectorParameterTable.csv.jinja2',
-            help='Path or url to the template file of the detector paramter table'
-            )
-    parser.add_argument(
             '--det-encoding', default='ISO-8859-1',
             help='encoding for the detector parameter table.'
             )
@@ -103,13 +98,6 @@ if __name__ == '__main__':
     dfd = dfd[~dfd['Region'].str.contains('ALTERNATIVE')]
     dfs = read_par_table(args.sim_table, encoding=args.sim_encoding)
 
-    try:
-        temp = read_par_table(args.template)
-    except:
-        print('Failed to load parameter table template from \"{}\".'.format(args.template))
-        print('Report will not include information about the simulation variable names.')
-        temp = pd.DataFrame()
-
     # check components
     report = dict()
     matched_keys = np.intersect1d(dfd.index, dfs.index)
@@ -119,27 +107,16 @@ if __name__ == '__main__':
     df_ext = dfs.loc[extra_keys, ['Region', 'Component', 'Sub-Component']].reset_index(drop=True)
     dfdm = dfd.loc[matched_keys, key_cols + value_cols]
     dfsm = dfs.loc[:, key_cols + value_cols]
-    try:
-        dftm = temp.loc[:, key_cols + value_cols]
-    except:
-        dftm = pd.DataFrame()
 
     comps = []
     total_counts = np.zeros(3, dtype=int)
     # check component values
     for k, drow in dfdm.iterrows():
         srow = dfsm.loc[k].squeeze()
-        try:
-            tvars = dftm.loc[k].squeeze().to_dict()
-        except:
-            tvars = dict()
         # check value
         comp = drow[key_cols].to_dict()
         missing_vals, wrong_vals, correct_vals = {}, {}, {}
-        # print(tvars)
         for vcol in value_cols:
-            # print(k, vcol)
-            tvar = str(tvars.get(vcol, 'Not Found')).replace('nan', 'Empty')
             try:
                 dval = float(drow[vcol])
             except:
@@ -150,11 +127,11 @@ if __name__ == '__main__':
                 sval = np.nan
 
             if np.any(np.isnan([sval, dval])):
-                missing_vals[vcol] = dict(det=dval, sim=sval, template_var=tvar)
+                missing_vals[vcol] = dict(det=dval, sim=sval)
             elif not np.isclose(sval, dval):
-                wrong_vals[vcol] = dict(det=dval, sim=sval, template_var=tvar)
+                wrong_vals[vcol] = dict(det=dval, sim=sval)
             else:
-                correct_vals[vcol] = dict(det=dval, sim=sval, template_var=tvar)
+                correct_vals[vcol] = dict(det=dval, sim=sval)
 
         comp['Mismatched'] = wrong_vals
         total_counts[0] += len(wrong_vals)
@@ -175,7 +152,7 @@ if __name__ == '__main__':
         print('These components are checked:')
 
         for comp in comps:
-            subdet = pd.DataFrame(columns=['det', 'sim', 'template_var', 'stat'], index=value_cols)
+            subdet = pd.DataFrame(columns=['det', 'sim', 'stat'], index=value_cols)
             print('{}, {}, {}: '.format(comp['Region'], comp['Component'], comp['Sub-Component']))
             for stat in ['Mismatched', 'Missing', 'Correct']:
                 for key, val in comp[stat].items():

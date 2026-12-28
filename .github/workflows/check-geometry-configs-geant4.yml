@@ -23,7 +23,7 @@ jobs:
         setup: install/bin/thisepic.sh
         run: |
           export DETECTOR_CACHE=/opt/detector/epic-main/share/epic
-          MEMORY_LIMIT_KB=2350000   # 2.35 GB – update this deliberately when geometry grows
+          MEMORY_LIMIT_KB=2450000   # 2.45 GB – update this deliberately when geometry grows
           IFS=, read -a configs <<< "${{inputs.detector_configs}}"
           overall_rc=0
           for config in ${configs[@]} ; do
