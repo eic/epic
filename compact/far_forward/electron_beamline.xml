@@ -106,6 +106,21 @@
       <coefficient coefficient="-13.0961*tesla/meter"/>
     </field>
 
+    <comment>
+      The B0pF field map (magnets.xml) already contains the Q0eF coil, with an integrated gradient of -16.2716 T on
+      the electron beam, scaled by FieldScaleFactor. Cancel it where the map applies: the map ends at x = 1.6 cm.
+    </comment>
+    <field name="Q0EF_B0PF_overlap" type="MultipoleMagnet">
+      <shape type="BooleanShape" operation="Intersection">
+        <shape type="Tube" rmax="Q0EF_InnerRadius" dz="(Q0EF_StartZ-Q0EF_EndZ)/2."/>
+        <shape type="Box" dx="2.05*cm" dy="3*cm" dz="(Q0EF_StartZ-Q0EF_EndZ)"/>
+        <position x="-0.45*cm" y="0" z="0"/>
+      </shape>
+      <position x="0" y="0" z="(Q0EF_StartZ+Q0EF_EndZ)/2."/>
+      <coefficient/>
+      <coefficient coefficient="16.2716*tesla/(Q0EF_StartZ-Q0EF_EndZ)*FieldScaleFactor"/>
+    </field>
+
     <!-- Q1eF quadrupole field -->
     <field name="Q1EF_field" type="MultipoleMagnet">
       <shape type="Tube" rmax="Q1EF_InnerRadius" dz="(Q1EF_StartZ-Q1EF_EndZ)/2."/>
