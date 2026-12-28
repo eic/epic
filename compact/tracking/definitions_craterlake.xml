@@ -215,7 +215,7 @@
     <plugin name="epic_FileLoader">
       <arg value="cache:$DETECTOR_CACHE:/opt/detector"/>
       <arg value="file:calibrations/materials-map.cbor"/>
-      <arg value="url:https://raw.githubusercontent.com/eic/epic-data/052f7f5e8b57795b638a2208438fec3b041d3a16/material-map.cbor"/>
+      <arg value="url:https://raw.githubusercontent.com/eic/epic-data/7ffa0f6d0d704c06bfb95a287276091418ef4175/material-map.cbor"/>
     </plugin>
    <plugin name="epic_FileLoader">
        <arg value="cache:$DETECTOR_CACHE:/opt/detector"/>

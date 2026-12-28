@@ -81,8 +81,8 @@
           rmax="InnerTrackerEndcapPLayer1_rmax + SiTrackerEndcap_envelope_rmax_delta"
           length="SiTrackerEndcapLayer_thickness + SiTrackerEndcap_envelope_length_delta"
           zstart="InnerTrackerEndcapPLayer1_zmin - SiTrackerEndcap_envelope_length_delta/2"/>
-        <layer_material surface="inner" binning="binPhi,binR" bins0="5*SiTrackerEndcapMod_count" bins1="100"/>
-        <layer_material surface="outer" binning="binPhi,binR" bins0="5*SiTrackerEndcapMod_count" bins1="100"/>
+        <layer_material surface="inner" binning="binPhi,binR" bins0="SiTrackerEndcapMod_count" bins1="25"/>
+        <layer_material surface="outer" binning="binPhi,binR" bins0="SiTrackerEndcapMod_count" bins1="25"/>
         <ring
           r="InnerTrackerEndcapPMod1_rmin + InnerTrackerEndcapPMod1_y/2"
           zstart="0"
@@ -111,8 +111,8 @@
           rmax="InnerTrackerEndcapNLayer1_rmax + SiTrackerEndcap_envelope_rmax_delta"
           length="SiTrackerEndcapLayer_thickness + SiTrackerEndcap_envelope_length_delta"
           zstart="InnerTrackerEndcapNLayer1_zmin - SiTrackerEndcap_envelope_length_delta/2"/>
-        <layer_material surface="inner" binning="binPhi,binR" bins0="5*SiTrackerEndcapMod_count" bins1="100"/>
-        <layer_material surface="outer" binning="binPhi,binR" bins0="5*SiTrackerEndcapMod_count" bins1="100"/>
+        <layer_material surface="inner" binning="binPhi,binR" bins0="SiTrackerEndcapMod_count" bins1="25"/>
+        <layer_material surface="outer" binning="binPhi,binR" bins0="SiTrackerEndcapMod_count" bins1="25"/>
         <ring
           r="InnerTrackerEndcapNMod1_rmin + InnerTrackerEndcapNMod1_y/2"
           zstart="0"
@@ -225,8 +225,8 @@
           rmax="TrackerEndcapPLayer1_rmax + SiTrackerEndcap_envelope_rmax_delta"
           length="SiTrackerEndcapLayer_thickness + SiTrackerEndcap_envelope_length_delta"
           zstart="TrackerEndcapPLayer1_zmin - SiTrackerEndcap_envelope_length_delta/2"/>
-        <layer_material surface="inner" binning="binPhi,binR" bins0="5*SiTrackerEndcapMod_count" bins1="100"/>
-        <layer_material surface="outer" binning="binPhi,binR" bins0="5*SiTrackerEndcapMod_count" bins1="100"/>
+        <layer_material surface="inner" binning="binPhi,binR" bins0="SiTrackerEndcapMod_count" bins1="25"/>
+        <layer_material surface="outer" binning="binPhi,binR" bins0="SiTrackerEndcapMod_count" bins1="25"/>
         <ring
           r="TrackerEndcapPMod1_rmin + TrackerEndcapPMod1_y/2"
           zstart="0"
@@ -255,8 +255,8 @@
           rmax="TrackerEndcapNLayer1_rmax + SiTrackerEndcap_envelope_rmax_delta"
           length="SiTrackerEndcapLayer_thickness + SiTrackerEndcap_envelope_length_delta"
           zstart="TrackerEndcapNLayer1_zmin - SiTrackerEndcap_envelope_length_delta/2"/>
-        <layer_material surface="inner" binning="binPhi,binR" bins0="5*SiTrackerEndcapMod_count" bins1="100"/>
-        <layer_material surface="outer" binning="binPhi,binR" bins0="5*SiTrackerEndcapMod_count" bins1="100"/>
+        <layer_material surface="inner" binning="binPhi,binR" bins0="SiTrackerEndcapMod_count" bins1="25"/>
+        <layer_material surface="outer" binning="binPhi,binR" bins0="SiTrackerEndcapMod_count" bins1="25"/>
         <ring
           r="TrackerEndcapNMod1_rmin + TrackerEndcapNMod1_y/2"
           zstart="0"
