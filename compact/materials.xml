@@ -591,4 +591,8 @@
     <composite n="6"  ref="O"/>
     <composite n="2"  ref="N"/>
   </material>
+  <material name="Void">
+    <D type="density" unit="g/cm3" value="0"/>
+    <fraction n="1" ref="VACUUM"/>
+  </material>
 </materials>
