@@ -482,21 +482,10 @@
     <fraction n="0.0826586" ref="C"/>
     <fraction n="0.0173414" ref="H"/>
   </material>
-  <material name="ZDC_WSciFiMixture">
-    <D type="density" value="10.17" unit="g/cm3"/>
-    <composite n="0.950"  ref="W"/>
-    <composite n="0.009" ref="H"/>
-    <composite n="0.041"  ref="C"/>
-  </material>
   <material name="ZDC_Polyethylene">
     <D type="density" value="0.96" unit="g/cm3"/>
     <composite n="2" ref="C"/>
     <composite n="4" ref="H"/>
-  </material>
-  <material name="WSciFi_UCLA_Abs">
-    <D type="density" value="12.4" unit="g / cm3"/>
-    <fraction n="0.96" ref="W"/>
-    <fraction n="0.04" ref="Polystyrene"/>
   </material>
   <material name="SciFiPb_Scintillator">
     <D type="density" value="1.049" unit="g / cm3"/>

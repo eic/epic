@@ -153,14 +153,6 @@
     <vis name="MagnetCryoVis"           ref="AnlOrange"         showDaughters="true" visible="true"/>
 
     <comment>
-      ZDC visualization
-    </comment>
-
-    <vis name="ZDC_Ecal_Vis"        ref="AnlGreen" showDaughters="true"  visible="true"/>
-    <vis name="ZDC_Ecal_module_Vis" ref="AnlRed"   showDaughters="false" visible="true"/>
-    <vis name="ZDC_Hcal_Vis"        ref="AnlBlue"  showDaughters="true"  visible="true"/>
-
-    <comment>
       Backwards beamline vacuum
     </comment>
     <vis name="BackwardsBox"      alpha="0.3" ref="AnlGray"       showDaughters="true" visible="true"/>
